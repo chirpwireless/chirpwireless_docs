@@ -31,6 +31,39 @@ The page is now titled **Install** plus the solution's name, with the descriptio
 
 Most of the time, yes. Practice sensors start reporting right away, but charts need some past to draw. With the switch **On**, Chirp adds a day of earlier sample readings, so your first look at the dashboard shows full charts. Choose **Off** if you would like the charts to start empty and grow from now.
 
+## Does the solution fit my plan?
+
+Before you can press **Install solution**, the install screen checks your plan for you, so you never get halfway through an install and hit a wall. A plan card at the top of the page shows **Checking your plan…** for a moment, then one of these answers.
+
+**It fits.** The card says **Your current plan has enough capacity** and that installing will create an application in your organization. Go ahead and press **Install solution**.
+
+**It doesn't fit.** The card says **This solution does not fit your current plan** and shows a small table with three columns, **Resource**, **Needed** and **Available**, and a row each for **Devices**, **Dashboards** and **Rules**. "Available" is what is left on your plan after everything you already have, so a household with three sensors on a five-device plan has two devices available. If the solution needs a feature your plan doesn't include, the row says **Not available on** followed by your plan's name.
+
+Underneath, Chirp suggests the smallest plan above yours that fits the solution, billed the same way you pay now, with its name and price. Here is how to upgrade from that card:
+
+1. Press **Go to payment**. Chirp's secure checkout opens with that plan already picked.
+2. If you already pay for a plan, you see **Upgrade to** with the new plan's name and a note that the new plan renews automatically. Choose **Review plan change** to continue, or **Keep current plan** to stay where you are. If you had canceled your plan for the end of the period, upgrading removes that scheduled cancellation, and the card says so.
+3. Finish the payment and return to Chirp.
+4. Back on the install screen, you see **Your plan has been updated**. The solution is not installed yet: press **Install solution** when you're ready.
+
+The solution stays uninstalled until you come back and press **Install solution** yourself.
+
+**Other answers you might see after paying**
+
+* **Payment is processing.** Your bank hasn't confirmed yet. Press **Check payment status** after a moment.
+* **Payment wasn't completed.** Nothing changed: your plan is the same and the solution is not installed.
+* **Couldn't open secure checkout.** Press **Try again**.
+* **This organization pays by invoice.** The difference for the rest of the current period arrives as a separate invoice.
+
+**When you can't upgrade from here**
+
+* **A plan change is required**, with **Only an owner or administrator can change the plan.** Only the home's owner or an administrator can change the plan. Ask them to upgrade, then install.
+* **Resolve your open invoice first.** Press **View open invoice** and settle it before changing plans.
+* **Resolve your outstanding payment first.** A payment is overdue. Press **Go to subscription** to sort it out.
+* **This Solution exceeds all available plans.** Even the biggest plan is too small for this solution. Press **Contact support** to talk about a plan that suits you, or **Back to Solutions** to pick a smaller one.
+
+<figure><img src="../.gitbook/assets/chirp-solution-plan-check.jpg" alt="The Install screen for Home Water Leak Watch with the plan card Not available on Free, the Resource, Needed and Available table showing that the dashboard does not fit, and an offer card with the Pro plan, its price and a Go to payment button"><figcaption><p>The plan check on the install screen, with a plan that fits the solution.</p></figcaption></figure>
+
 ## What happens when I press Install solution?
 
 The button changes to **Installing…** and the work continues in the background. Chirp builds these in your organization, which is your Chirp account space (at home, that means just you), in this order:
@@ -59,7 +92,7 @@ You do. No matter who the solution was prepared for, the alerts in your copy go 
 
 ## What if the install does not complete?
 
-* **Not enough room on your plan.** Your plan caps how many devices, dashboards, and rules you can have, and practice sensors count as devices. If the install would pass a cap, Chirp says what does not fit and creates nothing. Free up room or change plans, then try again. Your limits are in [Subscription](../account/subscription.md).
+* **Not enough room on your plan.** Your plan caps how many devices, dashboards, and rules you can have, and practice sensors count as devices. The plan check on the install screen catches this before you start: see [Does the solution fit my plan?](#does-the-solution-fit-my-plan). Free up room or upgrade from that card, then install. Your limits are in [Subscription](../account/subscription.md).
 * **Missing permissions.** You need permission to create each kind of item in the solution. The message names the one that is missing. Ask the person who owns the account.
 * **An install is already running.** The message reads "Another installation of this solution is already running in your organisation, or a failed one needs an operator to clean it up before you can retry." (spelled as the product shows it). In plain words, an install is still going, or a failed one needs someone from Chirp support to clear it. Choose **Go to my applications** to check.
 * **Installation failed: ...** A red banner with the reason spelled out. It shows when Chirp refuses the request, for example over a limit or a missing permission.

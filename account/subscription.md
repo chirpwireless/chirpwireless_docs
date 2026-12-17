@@ -47,6 +47,13 @@ If you need to keep readings for longer, use **Contact support** to discuss exte
 
 Your plan sets how many of certain things you can have at once — and dashboards are the one you're most likely to bump into. When you've built as many custom dashboards as your plan allows and try to add one more, Chirp lets you know you've **reached your dashboard limit** and tells you how many your plan includes. You have two easy options: remove a dashboard you no longer use to free up a slot, or tap **Upgrade Plan** to move to a tier that allows more. The same idea applies to the other limits — connected sensors, rules, and history — so if you find yourself running out of room, it's usually a sign it's time for the next plan up.
 
+You can tell a limit from a permission problem by hovering over a grayed-out **Add** button:
+
+* **Your plan doesn't allow adding more. Upgrade your plan.** You've used everything your plan includes. Free up a slot or upgrade.
+* **You don't have the required permissions. Please contact your organization owner.** The plan has room, but your access in this home doesn't let you add this kind of item. Ask the home's owner to change your permissions.
+
+Installing a ready-made solution checks your plan before anything is created, and offers the right upgrade if the solution needs more room. See [Does the solution fit my plan?](../applications/installing-a-ready-made-solution.md#does-the-solution-fit-my-plan).
+
 ## Growing beyond the home plans
 
 Multiple personally operated homes and rentals can remain in Chirp. The route to the business platform is based on the operating model rather than an arbitrary property count. If you are a brokerage or property-management company, manage commercial client portfolios, require staff roles and collaboration, or run a commercial installation, the next step is a separate business platform built for operational teams, commercial deployments, and multi-organization requirements.

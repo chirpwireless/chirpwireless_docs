@@ -1,5 +1,5 @@
 ---
-description: Connect a cellular GPS vehicle tracker to Chirp — OBD2, CAN bus, and standalone trackers, 2,000+ preconfigured models.
+description: Connect a cellular GPS vehicle tracker to Chirp — OBD2, CAN bus, and standalone trackers, with nearly 1,500 models in the device catalog.
 ---
 
 # Tracker Connector
@@ -16,7 +16,7 @@ The Tracker connector is for **cellular (GSM) vehicle trackers** — devices tha
 - **CAN bus** trackers wired into the vehicle
 - **Standalone GPS** vehicle trackers
 
-Chirp ships with preconfigured profiles for **over 2,000 tracker models**, so most popular trackers work out of the box.
+Chirp's device catalog lists **nearly 1,500 tracker models**, so most popular trackers work out of the box. When you add the car, you type part of the model name and pick it from the search results; Chirp then gives you the address the tracker should report to.
 
 These trackers almost always need an external power source or a vehicle connection (OBD2/CAN), which makes them a great fit for **cars, motorcycles, campers, trailers with a battery, boats, ATVs**, and similar — not for tiny battery-only room sensors.
 

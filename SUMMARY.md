@@ -179,6 +179,7 @@
   * [API Keys](settings/api-keys.md)
 * [Help](help/get-help.md)
 * [Account](account/README.md)
+  * [Signing In](account/signing-in.md)
   * [Subscription](account/subscription.md)
   * [Household Members](account/users-and-permissions.md)
   * [Inviting Members](account/inviting-members.md)

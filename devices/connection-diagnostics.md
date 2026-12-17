@@ -156,6 +156,21 @@ Below the table, a legend titled **What these statuses mean** spells out every t
 
 That **Skipped** row deserves a moment. Seeing it doesn't mean anything is broken — it usually just means a reading arrived that you haven't asked Chirp to keep. If you'd like to keep it, map it (see below). If you don't care about it, leave it alone; Skipped is a perfectly healthy thing to see.
 
+### Why was a reading skipped or dropped?
+
+Two kinds of rows tell you in plain words why a value didn't make it into history, and both carry an **→ Open Mapping** button that takes you straight to the fix:
+
+| Row title | What it means |
+|---|---|
+| **Key "{key}" is not mapped** | The sensor sent a field, for example `bat`, that isn't linked to any measurement yet. The detail line reads *Data from this key is not stored until it is mapped on the Mapping tab.* |
+| **Value type does not match the mapping** | The field is mapped, but the value doesn't fit the measurement's type. Each affected key gets its own line, such as `door: expected Boolean, received open`, followed by *Pick a metric of the matching type for this key on the Mapping tab.* |
+
+To fix either one:
+1. Click **→ Open Mapping** on the row. The **Mapping** tab opens.
+2. For a key that isn't mapped: click **Add key**, choose a **Normalized key** template (say *Battery* in %), then pick the key from **Device data key**.
+3. For a type mismatch: find the row with that key and choose a template whose **Type** matches what the sensor really sends, such as String for `ON`/`OFF`.
+4. Click **Save** and wait for the sensor's next message. From then on, the reading lands in **Logs**.
+
 If the sensor is brand new you'll see **No events yet** with "Events will appear here once the device sends data." — nothing to fix, just nothing to show.
 
 The feed loads a chunk at a time. Click **Load more** to fetch older entries; you'll see **Loading…** briefly and **All records loaded** once you've reached the end. **No pipeline data** means there's nothing recorded for this sensor in the window at all.
@@ -172,7 +187,7 @@ Good news: **Device data keys appear here automatically once the device transmit
 ## How can I fix things without leaving the tab?
 Diagnostics don't just describe problems — they hand you the button. Depending on the situation you'll see:
 
-- **Fix** / **Fix mapping** / **Set up mapping** / **Map a key** — jump straight to where you match your sensor's readings to what you want to see. This is the fix for anything mapping-related.
+- **Fix** / **Fix mapping** / **Set up mapping** / **Map a key** / **→ Open Mapping** — jump straight to where you match your sensor's readings to what you want to see. This is the fix for anything mapping-related.
 - **Details** — expand a row to see the full story behind an outcome.
 - **Hide** — collapse a block once you've read it, to get the Connection tab back to a working size.
 - **See reception status** — jump back up to the headline from further down the tab.
@@ -195,7 +210,7 @@ Diagnostics don't just describe problems — they hand you the button. Depending
 **"Diagnostics unavailable"** — The check couldn't complete. Reopen the sensor and try again. Your data isn't affected either way — this only concerns the diagnostic view.
 
 ## How do I check the connector, not just the sensor?
-Sometimes the sensor is fine and the connection itself is the issue. MQTT connectors have their own **Connector diagnostics** area with **Source health**, **Incoming**, and **Activity** tabs, showing whether the connector is receiving anything at all ("{{count}} seen", or **No activity yet** when it isn't), a **Connect device** shortcut, and its own **Diagnostics unavailable** state when the check can't run. Other connection types simply show their settings.
+Sometimes the sensor is fine and the connection itself is the issue. Open an MQTT connector from **Connectors** and go to its **Diagnostics** tab. Its **Connection**, **Incoming** and **Activity** sections show whether the connector is receiving anything at all ("{{count}} seen", or **No activity yet** when it isn't), a **Connect device** shortcut, and its own **Diagnostics unavailable** state when the check can't run. Messages from an identifier that has no device in Chirp appear only here, under **Incoming**; Chirp never adds a device for them automatically. Other connection types simply show their settings.
 
 If every one of your MQTT sensors looks silent, start at the connector rather than the sensors. See [MQTT Troubleshooting](../connectors/mqtt/troubleshooting.md).
 

@@ -25,7 +25,7 @@ Click the LNS connection row in the table to open it. You'll see two tabs:
 - **Connected Devices** — Your sensor list. See [Adding Sensors](../devices/adding-sensors.md) and [Sensor Details](../devices/sensor-details.md).
 
 ## How do I add a Tracker connection?
-If you want to track a vehicle, add a Tracker connection alongside your LNS connection. Chirp supports over 2,000 vehicle tracker models including OBD2 and CAN bus devices.
+If you want to track a vehicle, add a Tracker connection alongside your LNS connection. The device catalog covers nearly 1,500 vehicle tracker models, OBD2 and CAN bus devices among them.
 
 1. Click **Connectors** in the sidebar.
 2. Click **Add connector**.

@@ -24,7 +24,17 @@ After uploading an avatar, a **Delete avatar** option appears. Clicking it asks 
 
 ## Updating Your Password
 
-Click **Change password** to open your account provider's password page in a new window. The password update happens outside Chirp.
+Click **Change password**. Chirp takes you to its secure sign-in pages, where you enter your current password and choose a new one.
+
+As soon as the new password is saved, Chirp signs you out everywhere else: every session that was open on your phone, tablet, a family computer or a browser you forgot about ends within moments. The session you use with the new password keeps working. Sign in again with the new password on your other devices.
+
+That makes a password change the quickest way to lock out a device you no longer trust, for example after a tenant moves out of a flat where you were signed in on the hallway tablet.
+
+A few rules apply:
+
+- Choose 8 characters or more, mixing digits, lowercase and uppercase letters, and at least one special character.
+- Wrong current passwords count toward the sign-in limit of 5 attempts per 15 minutes. See [Signing In](../account/signing-in.md#why-cant-i-sign-in-after-a-few-wrong-passwords).
+- Forgot your current password? Sign out and use **Forgot password** on the sign-in page. See [How do I reset my password?](../account/signing-in.md#how-do-i-reset-my-password)
 
 ## Deleting Your Account
 

@@ -12,7 +12,7 @@ Open **AI Chat** and begin with a specific job: *“Add this sensor to the basem
 
 When you ask the assistant to set something up, it doesn't just give you instructions — it makes the change for you, then double-checks that it worked. Two simple promises keep you in charge:
 
-* **It asks before anything important.** Removing a device or an automation, or marking an alert as handled, brings up a clear **Confirm Action** / **Cancel** prompt. It only goes ahead once you tap Confirm. Small, safe steps just happen; the big ones always wait for you.
+* **It asks before anything important.** Deleting a sensor, a connection, an automation or an alert definition (the rule that decides when you get an alert), and stopping a running automation, bring up a **Confirm Action** / **Cancel** card. Nothing happens until you click **Confirm Action** yourself; typing "yes" is not enough, so a message hidden in a sensor name or a pasted note can never approve a deletion for you. Small, safe steps just happen; the big ones always wait for you. See [Why does the assistant ask me to confirm?](your-privacy.md#why-does-the-assistant-ask-me-to-confirm)
 * **It checks its own work.** After making a change, it looks again to make sure it really took, so it can tell you what's actually set up now.
 
 ## Build an automation, just by describing it
@@ -26,7 +26,7 @@ The resulting automation is visible in the [Rules Engine](../rules-engine/README
 
 ## Add a sensor
 
-Tell the assistant about a new device and it walks the setup with you, step by step, asking for whatever it needs along the way. For many devices that's all it takes to get readings flowing — and it'll check that data is actually arriving so you're not left wondering.
+Tell the assistant about a new device and it walks the setup with you, step by step, asking for whatever it needs along the way. For many devices that's all it takes to get readings flowing — and it'll check that data is actually arriving so you're not left wondering. It looks your model up in the same device catalog the **Add device** form uses, so the brand, model and decoder (the small program that turns your sensor's raw radio message into readings like temperature or "leak") it chooses in chat match what you would pick by hand, and it only offers models for connections your home already has.
 
 ## Make a pretend sensor
 

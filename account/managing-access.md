@@ -18,7 +18,7 @@ Use the **"Search users..."** bar at the top to find a specific person by name o
 
 The update replaces all existing permissions with the new set. Changes take effect the next time that person loads Chirp.
 
-The Activity Log (under **Reports** > **Audit Trail**) records a **"Permissions changed"** event for the affected user.
+The [Activity Log](../reports/audit-trail.md) (under **Records & Reports** > **Audit Trail**) records the change as **"Changed permissions of user …"**. Expand the entry to see each section's old and new access level, so you can always tell who gave the dog sitter access to the front-door camera dashboard, and when.
 
 ## How do I revoke a pending invitation?
 If someone has not accepted their invitation yet:
@@ -28,7 +28,7 @@ If someone has not accepted their invitation yet:
 3. A confirmation dialog appears, and its question names the invitation's email address: *"Are you sure you want to delete the invitation for {email}?"*
 4. Confirm the action.
 
-The invitation link is immediately invalidated and the row disappears from the list. Invitation revocations are not recorded in the Activity Log.
+The invitation link is immediately invalidated and the row disappears from the list. The Activity Log records who withdrew the invitation and when.
 
 ## How do I remove a member from my home?
 1. Find the person in the members list and click the **Remove** button.
@@ -38,8 +38,9 @@ The invitation link is immediately invalidated and the row disappears from the l
 ### What Happens When Someone Is Removed
 
 - All their access to your home is deleted — sensors, dashboards, automations, and alerts become invisible to them.
+- **Their API keys for your home stop working at once.** An API key works like a password for another app: it lets a script or a smart-home tool read your Chirp data without signing in. Chirp cancels the keys the person created, so a script a former tenant or flatmate set up can no longer read your home's data after they leave. If something in your home relied on one of their keys, an active member creates a new key under **Settings** → **API Keys**. See [API Keys](../settings/api-keys.md).
 - Their Chirp account is not affected. They can still access other homes they belong to.
-- A **"User removed"** event is recorded in the Activity Log.
+- A **"Removed user … from the organization"** entry is recorded in the Activity Log, with your email as the actor.
 
 ## What can't I do when managing access?
 - **You cannot remove the owner.** There is no Remove button on the owner's row. If ownership needs to change, the current owner must transfer it in [Home Settings](organization-settings.md).

@@ -68,12 +68,12 @@ This is the simplest possible automation — sensor reading in, threshold check,
 
 **Sensors needed:** A door open/close sensor on the front door.
 
-This automation uses the **schedule** feature on the Start Event to restrict when it runs, rather than checking the time inside the logic. The automation only evaluates sensor readings during the overnight window — during the day, it does nothing.
+This automation uses the **Active hours** switch on the Start Event to restrict when it runs, rather than checking the time inside the logic. The automation only evaluates sensor readings during the overnight window — during the day, it does nothing.
 
 ### Workflow
 
 ```
-Start Event (Front Door Sensor, Schedule: 00:00 - 06:00)
+Start Event (Front Door Sensor, Active hours: 00:00 - 06:00)
        |
   Exclusive Gateway
       / \
@@ -93,7 +93,7 @@ Start Event (Front Door Sensor, Schedule: 00:00 - 06:00)
 |---|---|
 | **Device** | Front door sensor |
 | **Sensor** | Door status sensor |
-| **Enable Schedule** | On |
+| **Active hours** | On |
 | **Time Range** | `0:00 - 6:00` (or choose the range that fits your household) |
 | **Time Zone** | Your local time zone |
 
@@ -120,7 +120,7 @@ Check your sensor's data in the Chirp dashboard to see what values it reports.
 
 ### Customization Ideas
 
-- Extend the schedule to cover your preferred "quiet hours" — for example, `22:00 - 07:00`
+- Extend the active hours to cover your preferred "quiet hours" — for example, `22:00 - 07:00`
 - Create similar automations for back doors, garage side doors, or windows
 - Use a **High** or **Critical** severity alarm definition so the notification is impossible to miss
 
@@ -167,7 +167,7 @@ Adjust the condition based on your sensor. Tilt sensors might report an angle va
 
 ### Customization Ideas
 
-- Add a schedule so this automation only alerts during certain hours (nighttime, when you are typically away)
+- Turn on **Active hours** so this automation only alerts during certain hours (nighttime, when you are typically away)
 - Use a **Medium** severity alarm for daytime (you might be loading the car) and create a separate automation with **High** severity for nighttime
 - If you have a multi-car garage with separate sensors, create one automation per door with clear labels in the motivation message
 

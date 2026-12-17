@@ -23,6 +23,8 @@ Each pin is a little teardrop marker with a label hovering above it. The label h
 
 So a pin does two things at once — it shows you the exact number, and its color tells you the status without you even having to read it.
 
+A pin only shows a number it can trust. If a sensor hasn't reported anything for the last 24 hours, or its device has been deleted, the pin shows **—** instead of an old value, and the room or object it colors falls back to its default color. That way a stale reading from yesterday never passes itself off as how things are right now. The value you try out on the **Value** test slider in the editor is never saved into the widget either, so the dashboard always starts from real readings.
+
 ## How do pins work across floors?
 A pin belongs to the floor it was placed on. In a multi-floor home, a pin you put upstairs shows when you're viewing upstairs and stays out of the way when you're looking at the ground floor — so a tall house doesn't end up with every floor's pins piled on top of each other. See [Floors and levels](floors-and-levels.md).
 

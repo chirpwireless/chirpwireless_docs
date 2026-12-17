@@ -5,7 +5,7 @@ description: Fix MQTT data that isn't reaching Chirp — empty Logs, topic misma
 # How do I troubleshoot MQTT and Zigbee2MQTT?
 When MQTT data isn't reaching Chirp, the failure is almost always at one of three places: Z2M-to-broker, broker-to-Chirp, or Chirp's device routing. This page walks through each in order — the same order to use when diagnosing — plus the two patterns that catch out almost every first-time MQTT user (empty Logs tab, no publish from a wall-switch toggle).
 
-**Start by letting Chirp narrow it down for you.** Open the device's **Connection** tab and read its diagnostics — they say whether messages are arriving, whether Chirp understood them, and whether they're being saved, which usually points straight at the right phase below. See [Connection Diagnostics](../../devices/connection-diagnostics.md). For the connector itself, its **Connector diagnostics** area has **Source health**, **Incoming**, and **Activity** tabs — the fastest way to tell a broker problem from a single misbehaving device.
+**Start by letting Chirp narrow it down for you.** Open the device's **Connection** tab and read its diagnostics — they say whether messages are arriving, whether Chirp understood them, and whether they're being saved, which usually points straight at the right phase below. See [Connection Diagnostics](../../devices/connection-diagnostics.md). For the connector itself, open it from **Connectors** and go to its **Diagnostics** tab, which has **Connection**, **Incoming** and **Activity** sections — the fastest way to tell a broker problem from a single misbehaving device.
 
 ## Why is Zigbee2MQTT not connecting to the broker?
 **Symptoms:** Z2M container is running, but the connector's **Last data received** in Chirp never updates. No `MQTT publish` log lines from Z2M.
@@ -44,6 +44,8 @@ docker compose logs --tail 200 zigbee2mqtt | grep "MQTT publish" | grep -v bridg
 ```
 
 The topic in those lines is what your Device ID Topic and Device ID need to match against.
+
+- **The device isn't added in Chirp yet.** Chirp only accepts messages for devices you have registered; it never creates a device on its own. If nobody registered the identifier, the message is listed nowhere except the connector's **Diagnostics** tab, in the **Incoming** section, with a count of how often it was seen. Add the device with that exact Device ID first, then wait for the next message.
 
 ## Why does the Logs tab stay empty?
 **Symptoms:** Open a registered device, the Mapping tab shows live values and Last update timestamps, but the Logs tab stays empty even after toggling the device. The most common cause of "is this thing broken?"
@@ -123,6 +125,21 @@ The username and Topic prefix don't change on rotation.
 
 - Back to [Topics and device routing](topics-and-device-routing.md) — to confirm the Device ID Topic pattern and friendly-name rules.
 - [Setting up Zigbee2MQTT](zigbee2mqtt.md) — to recheck the Z2M install.
+
+## Why was my MQTT message rejected?
+Chirp checks every incoming message against fixed size limits before storing it (listed under [Are there limits on Cloud MQTT?](cloud-mqtt.md#are-there-limits-on-cloud-mqtt)). To see what happened to a message:
+
+1. Open the device from **Devices** and go to its **Connection** tab.
+2. Scroll to the **Event feed** and look for a row with the outcome **Skipped**, or an **OK** row that mentions dropped keys.
+3. Open the row's **Details** and match the message to the table below.
+
+| Message in the Event feed | What it means | What to do |
+| --- | --- | --- |
+| **Message rejected: more than 500 values** | One message carried more than 500 values, counting every list item. | Have the hub split its data over several messages or subtopics, or send fewer fields. |
+| **Message rejected: nesting deeper than 32 levels** | The JSON had objects inside objects more than 32 levels deep. | Flatten the message in the hub's settings. |
+| *N keys dropped: key longer than 256 bytes, invalid characters, value longer than 4096 bytes or a repeated key* | The message was stored, but some keys were left out. | Shorten long names or values, and make sure a key appears only once per message. |
+
+Saving a device can also fail with a size message such as **Device ID is longer than 128 bytes** or **Device settings exceed 4 KB**; [MQTT Devices](../../devices/mqtt-devices.md#what-if-mqtt-device-setup-does-not-work) lists them with fixes.
 
 ## Why are some measurement values rejected?
 If incoming fields update but one measurement has no fresh history, compare its template Type with the actual payload. `"ON"`/`"OFF"` need String; Boolean accepts actual booleans and supported true/false or 0/1 forms. Incompatible values are rejected individually, not stored as nulls. See [Connection Diagnostics](../../devices/connection-diagnostics.md).

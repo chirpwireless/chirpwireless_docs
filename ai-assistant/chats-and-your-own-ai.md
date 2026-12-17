@@ -28,23 +28,30 @@ When you run out, the Assistant lets you know you've reached your limit — but 
 
 Connect your own provider when you want to use a particular model or pay the provider directly. Chats that use your connection do not count against the Assistant requests included with your Chirp plan.
 
-Before you start, get an API key from your provider. If you use your own server, it must be reachable from Chirp; an address that works only on your home network will not connect.
+Chirp connects to three providers: **OpenAI**, **Anthropic** and **OpenRouter**. Each one is reached at its official address, which Chirp fills in for you, so there is no address to type and nothing to get wrong. Your key only ever travels to the provider you picked. Need a model from another company? OpenRouter offers models from many of them behind one key.
+
+Before you start, create an API key in your provider's account. An API key is a long secret code that lets Chirp use your account with that provider; the provider bills you for what the assistant uses.
 
 To connect:
 
 1. Open **AI Chat**, then tap **Connect your AI**.
-2. Under **Provider**, choose OpenAI, Anthropic, OpenRouter, Ollama, or Custom (OpenAI compatible).
-3. Check the **Base URL** filled in for the provider. Change it only if you use your own server or another compatible service.
-4. Enter the **API Key** supplied by the provider. Chirp keeps it private and masks it in the form. Every provider requires a key, including Ollama.
-5. Enter the provider's exact **Model ID**, or choose one of the suggestions.
-6. Tap **Check connectivity**. Continue only when the panel reports **Connected**.
-7. Tap **Save**.
+2. Under **Provider**, choose **OpenAI**, **Anthropic** or **OpenRouter**.
+3. Enter the **API Key** supplied by the provider. Chirp keeps it private and masks it in the form.
+4. Enter the provider's exact **Model ID**, or choose one of the suggestions.
+5. Tap **Check connectivity**. Continue only when the panel reports **Connected**.
+6. Tap **Save**.
+
+<figure><img src="../.gitbook/assets/chirp-connect-your-ai.jpg" alt="The Connect your AI panel in Chirp with the Provider list open showing OpenAI, Anthropic and OpenRouter, and the API Key and Model ID fields below"><figcaption><p>Pick one of the three providers, paste your key and check the connection.</p></figcaption></figure>
+
+After you save, the panel shows **Connected** with your model name, and the key field says "API key is saved and hidden. Enter it again to update the connection." To stop using your own key, open **Connect your AI** again, tap **Disconnect** and confirm under **Disconnect your AI?**. Chirp deletes the saved key and disconnects your model.
 
 ### Spelling the model name
 
-Chirp sends the Model ID to your provider exactly as entered, so it must match the provider's catalog letter for letter.
+Chirp sends the Model ID to your provider exactly as entered, so it must match the provider's catalog letter for letter. OpenRouter puts the company first, for example `anthropic/claude-sonnet-4-6`, while OpenAI and Anthropic use the plain model name.
 
-Choosing **Ollama** fills in the hosted Ollama Cloud address; it does not connect Chirp to an Ollama server running only on your home network. Ollama model names finish with a colon and a version — `gemma4:31b` — and that version is part of the name, so `gemma4` on its own finds nothing at all. Most of the Ollama Cloud catalog needs a paid Ollama subscription; the two suggestions offered in the box do not. OpenRouter, if you go that way, puts the company first: `anthropic/claude-sonnet-4-6`.
+### Did you connect Ollama or your own server before?
+
+Earlier versions of Chirp also accepted Ollama (a tool for running AI models on your own computer or server) and other servers at an address you typed in. Chirp now connects only to the three providers above, at their official addresses, so your key can't be sent anywhere else. Those older connections stopped working. Had one of those set up? Then the panel warns: "This setting uses an address or provider that is no longer supported. Choose OpenAI, Anthropic or OpenRouter and save again.", and the chat shows **AI connection needs to be updated**. Open **Connect your AI**, pick one of the three providers, enter its key and save.
 
 ### If it will not connect
 
@@ -54,13 +61,11 @@ Choosing **Ollama** fills in the hosted Ollama Cloud address; it does not connec
 |---|---|
 | the provider rejected the API key | Copy a valid key from the selected provider. |
 | the provider denied this key access to the model | Choose a model included in your provider plan or update the plan. |
-| the provider does not serve this model | Correct the Model ID. For Ollama, include the version tag. |
+| the provider does not serve this model | Correct the Model ID. |
 | this model has been retired by the provider | Choose a current model. |
 | the provider refused the request for billing reasons | Check billing and spending limits with the provider. |
 | the provider is rate limiting this key | Wait, then check the connection again. |
-| could not reach AI provider | Check the Base URL and make sure Chirp can reach it. |
-
-After you save, the panel shows the active Base URL, masked key, and Model ID. Return to **Connect your AI** whenever you want to update or disconnect it.
+| could not reach AI provider | The provider did not answer. Wait a moment and check again; if it keeps failing, look at the provider's status page. |
 
 ## Where to go next
 

@@ -38,10 +38,10 @@ Ownership transfer invitations are valid for **24 hours** — a shorter window b
 
 ### What Changes After You Accept
 
-- **You** get automatic access across the entire home. The Activity Log (under **Reports** > **Audit Trail**) is view-only — this applies to every user, including the owner.
+- **You** get automatic access across the entire home. The Activity Log (under **Records & Reports** > **Audit Trail**) is view-only — this applies to every user, including the owner.
 - **The previous owner** keeps full editing access to every section of Chirp — Dashboards, Devices, Rules, Connectors, Subscription, member management, and everything else. The only change is that the Activity Log becomes view-only for them, and the **Organization settings** menu item moves to you.
 - The previous owner remains a member of the home and is not removed.
 
 ## Activity Log
 
-Membership acceptance is recorded in the Activity Log (under **Reports** > **Audit Trail**), capturing who accepted and when.
+Membership acceptance is recorded in the [Activity Log](../reports/audit-trail.md) (under **Records & Reports** > **Audit Trail**), capturing who accepted and when. If you sign in from the invitation link, Chirp accepts the invitation as part of that sign-in.

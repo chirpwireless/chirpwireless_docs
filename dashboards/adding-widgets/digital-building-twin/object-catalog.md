@@ -31,9 +31,11 @@ A bathroom is one good place for a leak sensor — place the sink or bath, then 
 ## Which appliance objects can I place?
 Devices and home equipment — often the things you most want to keep an eye on:
 
-AC Unit, Ceiling Lamp, Computer, Floor Lamp, Gas Water Heater, Smoke Detector, Table Lamp, TV, Washer, Water Boiler, Water Pump, Water Pump (Heavy Duty), Water Pump Station, Water Softener Cylinder, Water Softener Tank.
+AC Unit, Ceiling Lamp, Computer, Floor Lamp, Gas Water Heater, Robot Vacuum, Smoke Detector, Table Lamp, TV, Washer, Water Boiler, Water Pump, Water Pump (Heavy Duty), Water Pump Station, Water Softener Cylinder, Water Softener Tank.
 
 Plenty here to connect sensors to: a **Smoke Detector** for fire safety, an **AC Unit** for comfort, a **Washer** for a laundry-done alert, a **Water Boiler** or **Water Pump** for the utility room. Connect a sensor and the appliance itself shows its status in the model.
+
+The **Robot Vacuum** is small (about 34 × 35 cm) and sits on the floor, so it can also drive around your model: give it a **Motion** path and a position reading, and you see it cross the living room as it cleans. See [How do I move an object along a path with a sensor?](binding-sensors-and-colors.md#how-do-i-move-an-object-along-a-path-with-a-sensor).
 
 ## Which outdoor objects can I place?
 Everything beyond the front door — gardens, driveways, and the edges of your property:

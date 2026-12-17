@@ -13,7 +13,7 @@ Choose the route that matches your equipment. You can also use the Emulator to t
 | Type | What it's for | Status |
 |------|--------------|--------|
 | **LNS** | LoRaWAN sensors — temperature, humidity, door/window, motion, soil moisture, and thousands more | Available |
-| **Tracker** | Vehicle trackers — OBD2, CAN bus, and standalone GPS vehicle tracking devices (2,000+ preconfigured models) | Available |
+| **Tracker** | Vehicle trackers — OBD2, CAN bus, and standalone GPS vehicle tracking devices (nearly 1,500 models in the device catalog) | Available |
 | **MQTT** | Direct MQTT sensor connections — including Zigbee devices via Zigbee2MQTT, DIY sensors, and other MQTT-capable hardware. Chirp hosts the broker for you with **Cloud MQTT**, and you can add as many as you need | Available |
 | **Emulator** | Pretend sensors that make up their own readings, so you can set up and try your whole home before the real ones arrive — then switch the device over to the real sensor when it does | Available |
 

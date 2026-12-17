@@ -20,7 +20,7 @@ If the hardware is Zigbee, begin with [Setting up Zigbee2MQTT](../connectors/mqt
 3. On **Connection**, choose your MQTT connection in **Connector type**. For this example, set **Device ID** to `LivingRoomSensor`.
 4. Under **MQTT Topic for device ID**, add a **Text segment** with the text `zigbee2mqtt`, followed by a **Device ID** segment. **Where to get the device ID** stays on **Topic**. The resulting device-level pattern is `zigbee2mqtt/{{deviceId}}`.
 5. Check **Resolved preview** against the topic the publisher really uses. With Cloud MQTT the preview shows the connector's locked prefix, and the publisher has to publish with that same prefix.
-6. For the JSON example below, **Topic Telemetry** stays empty. Enter the cadence you expect in **Data sending interval** and click **Save**.
+6. For the JSON example below, **Topic Telemetry** stays empty. The device also picks up messages on any topic below its own, such as `zigbee2mqtt/LivingRoomSensor/availability`; see [subtopics](../connectors/mqtt/topics-and-device-routing.md#subtopics). Enter the cadence you expect in **Data sending interval** and click **Save**.
 7. Have the publisher send a new message, then open **Mapping** and choose the templates and received keys for the measurements you want. Save, and let one more message come in.
 8. Open **Logs**, pick a date range that includes that message, and check that the mapped measurements have recorded values.
 
@@ -74,9 +74,13 @@ When the hardware changes, **Living Room Climate** and its measurements stay. Fo
 | Symptom | Next check |
 | --- | --- |
 | The connection will not save | A non-empty topic, a matching identifier mode and path, a valid Device ID, the required fields of telemetry rows, your permissions, and identifiers that may already be taken. |
+| Saving says **Device ID is longer than 128 bytes** | Shorten the identifier on the device or hub, then type the same shorter ID in Chirp. |
+| Saving says **Device settings exceed 4 KB** | This device has too many or too long topic rows. Remove telemetry rows you don't need; each device can have up to 32. |
+| Saving says **Devices on this connection exceed 1 MB of settings in total** | The connector is full. Create a second Cloud MQTT connector for the next group of devices, for example one for the garden. |
+| Saving says **Another device on this connection is being saved, try again** | Someone else in your home (or another browser tab) is saving a device on the same connector. Wait a moment and click **Save** again. |
 | The broker gets messages, but no device keys show up | Compare the resolved topic, Cloud prefix, spelling of the identifier and payload path against a real message. |
 | Keys show up, yet Logs is empty | Look at the saved mapping, whether types fit, whether a new message came in, and which history range is selected. |
-| Only part of the readings are missing | Read the real payload fields and any normalization errors; fields inside nested JSON use dot-separated names. |
+| Only part of the readings are missing | Read the real payload fields and any normalization errors; fields inside nested JSON use dot-separated names, list items use `[0]`, `[1]`, and readings on subtopics start with the subtopic name. See [how keys are built](what-your-device-is-sending.md#how-are-keys-built-from-a-json-message). The **Event feed** also tells you when a message was skipped for size. |
 | Old buffered readings appear with a recent time | MQTT measurements are stamped on arrival. A `timestamp` field in the payload is just data and cannot move history to an earlier date. |
 
 See [MQTT Troubleshooting](../connectors/mqtt/troubleshooting.md) and [device diagnostics](connection-diagnostics.md).

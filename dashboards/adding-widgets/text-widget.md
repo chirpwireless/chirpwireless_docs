@@ -37,6 +37,10 @@ The number is a count of the selected resources that the widget can currently di
 
 Select a device row to open that device. Rule and alarm rows display information; use **Rules engine** or **Alarm** to manage those resources. Choosing a resource for a tile neither runs its automation nor assigns it to an Application.
 
+Web addresses in the **Description** work as links. Type the full address, starting with `http://` or `https://`, for example the manual of your heat pump or the page of the plumber you call for leaks, and anyone viewing the dashboard can click it to open the page in a new tab. A full stop or bracket right after the address stays outside the link. Addresses written without `http://` or `https://` stay plain text.
+
+A long note doesn't get cut off at the edge of the tile. When the text is taller than the tile, scroll inside it to read the rest, or make the tile bigger.
+
 Entries stay in the order you selected. A deleted resource, or one the widget can no longer retrieve, drops out of the displayed list and its count. Edit **Artifacts** when you want to change the selection.
 
 Public/kiosk views hide organization resource lists. Use a plain heading and description when a note needs to appear on a public display.

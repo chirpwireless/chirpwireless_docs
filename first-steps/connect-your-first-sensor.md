@@ -88,10 +88,11 @@ The sensor profile is created and the dialog transitions to edit mode with all t
 
 7. Click the **Connection** tab.
 8. Select your **connector** from the dropdown.
-9. Under **"Use device profile templates"**, check the box if your brand is in the list:
-   - Pick the **Brand** (e.g., Dragino, Milesight, Browan).
-   - Pick the **Model** — the list narrows by brand.
-   - **Profile** (band and device class) fills in automatically.
+9. Tick **Use device profile templates** to look your sensor up in the device catalog:
+   - Type the maker's name into **Brand** (e.g., Dragino, Milesight, Browan) and pick it.
+   - Type or scroll in **Model** to pick your sensor — only that maker's models are listed.
+   - The model's codec (the small program that turns the sensor's raw radio message into readings like temperature or "leak") lands in **Code functions**, and **Band** only offers the bands this sensor supports. Set **Class A / Class C** yourself if it differs from your sensor (Class A listens for commands only right after it sends a reading, Class C listens all the time).
+   - The **Manufacturer documents** panel under the search fields names the model and, when available, links to its guides. See [LoRaWAN Devices](../devices/lorawan-devices.md#what-does-the-manufacturer-documents-panel-show).
 10. If your sensor isn't listed, leave the checkbox unchecked and enter:
     - **Device EUI** — 16 characters, printed on the sensor or its box.
     - **AppKey** — 32 characters, also included with the sensor.
