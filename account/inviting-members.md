@@ -26,7 +26,7 @@ Click your name or avatar in the bottom-left corner to open the user menu, then 
    The dialog starts with sensible defaults: Edit on most sections, with **Manage Users** and **Activity Log** set to No access. You can adjust any section before sending.
 
    Two sections have restricted options:
-   - **Activity Log** (under **Reports** > **Audit Trail**) — only View or No access. There is no Edit option because the Activity Log is read-only for everyone.
+   - **Activity Log** (under **Records & Reports** > **Audit Trail**) — only View or No access. There is no Edit option because the Activity Log is read-only for everyone.
    - **API Keys** — only Edit or No access. There is no View option — API key management is all-or-nothing.
 
 4. Click **Send invite**. Chirp sends an email with a link to join your home. The invitation is valid for **7 days**.
@@ -38,6 +38,7 @@ Click your name or avatar in the bottom-left corner to open the user menu, then 
 - **No self-invitations.** You cannot invite yourself.
 - **No duplicate invitations.** If an active invitation already exists for the same email in your home, a new one cannot be sent.
 - **No duplicate members.** If the person is already a member of your home, the invitation is rejected.
+- **A sensible number per day.** Chirp limits how many invitations one person can send per hour and per day, and how often the same address can be invited. That way nobody can use your home to flood a stranger's inbox with Chirp emails. If you hit the limit, the invitation is refused with "too many invitations, try again later". Wait a while and send it again.
 - **No Owner invitations.** You cannot invite someone as Owner. Ownership transfer is a separate process in [Home Settings](organization-settings.md).
 
 ## What happens after I send an invitation?

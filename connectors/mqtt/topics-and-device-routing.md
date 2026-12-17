@@ -26,7 +26,36 @@ On **Connection**, the **MQTT Topic for device ID** field is a builder made of s
 
 ### Available placeholders
 
-Two placeholders exist: `{{deviceId}}` and `{{value}}`. In the examples on this page, `{{deviceId}}` stands for the identifier position and is never a literal device name. Topic templates are case-sensitive, so the segments and their positions have to match what the publisher sends. Telemetry templates are refused if they contain `#`, a placeholder Chirp does not know, or a placeholder that is missing its closing braces.
+Two placeholders exist: `{{deviceId}}` and `{{value}}`, and each may appear only once in a pattern. In the examples on this page, `{{deviceId}}` stands for the identifier position and is never a literal device name. Topic templates are case-sensitive, so the segments and their positions have to match what the publisher sends.
+
+The builder does not offer the MQTT wildcards `+` (stands for any one segment) and `#` (stands for everything below), because you don't need them: the device already listens to everything below its own topic (see the next section). If a pattern you type still contains them, saving stops with one of these messages:
+
+| Message | What to do |
+| --- | --- |
+| **Remove "#": the device receives all subtopics without it.** | Take the `#` off the end. Messages on deeper topics still reach the device. |
+| **"+" can only be a whole segment.** | A `+` glued to other text, such as `room+`, is not allowed. Replace it with the exact text the publisher uses. |
+
+If you set up a device in an earlier version of Chirp, a pattern with a whole-segment `+` keeps working, and a trailing `#` in an older pattern simply means "include subtopics". Telemetry templates are also refused if they contain a placeholder Chirp does not know or one that is missing its closing braces.
+
+## What happens to messages sent to a subtopic of the device topic? {#subtopics}
+A device's topic works like a folder: the device receives messages on its own topic **and on every topic below it**, called subtopics (for example `home/hallway-smoke/battery` sits below `home/hallway-smoke`). The part of the topic below the device becomes the start of the reading's name, with dots instead of slashes. Under **MQTT Topic for device ID**, the builder reminds you of this with the caption *"The device also receives messages from all its subtopics: a message to <device topic>/battery/level gives the key battery.level."*
+
+Say your hallway smoke detector is set up with the pattern `home/{{deviceId}}` and the Device ID `hallway-smoke`:
+
+| The detector publishes to | Body | Data key on the device |
+| --- | --- | --- |
+| `home/hallway-smoke` | `{"smoke": false}` | `smoke` |
+| `home/hallway-smoke/battery/level` | `87` | `battery.level` = 87 |
+| `home/hallway-smoke/status` | `{"alarm": "idle", "temp": 21.5}` | `status.alarm`, `status.temp` |
+
+This is handy for hubs and bridges that publish each value on its own topic: you set up the device once and every subtopic arrives as its own key, ready to map on **Mapping**.
+
+- **The longest matching device topic wins.** If you also have a separate device on `home/hallway-smoke/battery`, messages under that topic go to it instead. Two devices with exactly the same topic both receive the message.
+- **One message belongs to one device.** A single body that lists readings for several devices is not split between them; have the hub publish one message per device.
+- **Command topics are skipped.** A message on a topic you set up as one of the device's [commands](../../devices/commands/creating-commands.md) is not read back as a reading, so your own commands do not show up as extra keys.
+- **Text stays text.** A value like `"on"` on a subtopic is stored as text, and `nan` or `inf` are kept as sent rather than turned into numbers.
+
+How the body itself turns into keys (nested objects, lists, name/value records) is explained in [What Your Device Is Sending](../../devices/what-your-device-is-sending.md#how-are-keys-built-from-a-json-message).
 
 ## Can I read the device identifier from the payload?
 The **Where to get the device ID** setting has two options, **Topic** and **Payload**. New devices start on Topic, which pulls the identifier out of the Device ID segment. To take it from the JSON body instead:

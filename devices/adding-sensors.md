@@ -38,7 +38,7 @@ After the first save, the page shows with **Device info**, **Connection**, **Map
 
 Click the **Connection** tab to link your sensor to the thing that feeds it.
 
-**For LoRaWAN sensors (LNS connection):** Follow [LoRaWAN Devices](lorawan-devices.md) for identifiers, profile templates and manual fields, codecs, reporting interval and network joining.
+**For LoRaWAN sensors (LNS connection):** Brand and model come from Chirp's shared device catalog, a list of known sensor models with their settings; start typing a name and the matching models appear. Follow [LoRaWAN Devices](lorawan-devices.md) for identifiers, profile templates and manual fields, codecs, reporting interval and network joining.
 
 #### Keep the identifiers somewhere safe
 
@@ -46,22 +46,23 @@ Use **Add to Vault** to store the sensor's EUI/key pair in [Key Vault](../report
 
 #### Code functions (codec)
 
-The LoRaWAN codec turns binary uplinks into named readings. See [Templates and manual profiles](lorawan-devices.md#templates-and-manual-profiles) for selecting or supplying it.
+The LoRaWAN codec turns binary uplinks into named readings. When you pick a model from the device catalog, its codec is copied into your sensor in one step, and later catalog updates never change a sensor you already saved, so a sensor that works keeps decoding the same way. See [Templates and manual profiles](lorawan-devices.md#templates-and-manual-profiles) for selecting or supplying it.
 
 #### Data sending interval
 
 Enter the physical sensor's reporting schedule: a positive whole number and minute/hour/day/week/month. The initial value is 1 hour. This describes the expected cadence; it does not change hardware settings. For a [pretend sensor](pretend-sensors.md), it controls generation instead.
 
-
 **For vehicle trackers (Tracker connection):**
 
 1. Select your **Tracker** connection from the **Connector type** dropdown.
 2. Enter the **Unique ID** for your tracker.
-3. Select a **Device model** by searching the tracker library.
-4. A **Url for GPS tracker** panel appears — copy this URL and configure your tracker to send data to it.
+3. Under **Device profile**, type part of your tracker's model name into **Device model**. Every word you type must appear in the name, in any order, so "fmb 920" finds "FMB920" style names too; exact matches are listed first and the first 50 results appear about half a second after you stop typing.
+4. Pick your model. The **Manufacturer documents** panel shows its name, plus guide links when the maker's documents are on file.
+5. A **Url for GPS tracker** panel appears — click the copy button (you see "Url has been successfully copied") and configure your tracker to send data to that address.
+
+Can't find your tracker in the list? There is no manual model field for trackers, so ask the AI assistant or [support](../help/get-help.md) which listed model matches your hardware.
 
 **For MQTT sensors (Cloud MQTT):** Follow [MQTT Devices](mqtt-devices.md) to save the connection and topic routing, receive a message, then map its readings. Device ID must match the publisher's identifier, including case and spaces.
-
 
 **For pretend sensors (Emulator connection):**
 

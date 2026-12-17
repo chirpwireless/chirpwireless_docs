@@ -19,6 +19,7 @@ And it's all built right into Chirp. There's no extra app to download and no des
 * **A model traced from a map** — draw your home's outline straight onto a satellite map. See [Tracing from the map](tracing-from-the-map.md).
 * **A furnished home** — add sofas, beds, the fridge, a parking spot, and more from the object library. See [Placing objects](placing-objects.md) and the [Object library](object-catalog.md).
 * **A live picture of your home** — connect sensors to objects and choose colors so the model reacts as things change. See [Connecting sensors and colors](binding-sensors-and-colors.md).
+* **Doors and things that move** — let a door contact swing the garage door open in the model, or let a robot vacuum glide across the living room by its position reading. See [Connecting sensors and colors](binding-sensors-and-colors.md#how-do-i-make-doors-open-with-a-sensor).
 * **Readings shown right in the room** — pin a sensor's value to a spot in the model. See [Pins and live readings](drop-pins-and-live-values.md).
 * **A home placed on the real map** — anchor your home to its real-world location. See [GPS anchoring](gps-anchoring.md).
 

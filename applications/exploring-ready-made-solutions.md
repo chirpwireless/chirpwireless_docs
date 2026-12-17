@@ -8,27 +8,31 @@ You can look inside any solution before you install it. Walk through its dashboa
 
 ## How do I open the Solutions tab?
 
+You are often there already: Chirp opens **Applications → Solutions** right after you sign in. From anywhere else:
+
 1. Choose **Applications** in the left sidebar. The page is titled **Applications and solutions**.
-2. Pick the **Solutions** tab. It comes first, right before **My applications**.
+2. The **Solutions** tab opens on its own. It sits first, before **My applications**, where your installed applications live.
 
-Under the **Solutions** heading, a short paragraph lists what each solution brings: practice sensors, automations, alerts, and a dashboard that is ready to go. The practice sensors send sample readings, so the dashboard shows live numbers the moment you install. You need no hardware. They arrive through the Emulator connector, which is simply the link that carries their readings into Chirp. (Some screens call practice sensors emulated devices or the Emulator.)
+Under the **Solutions** heading, three short paragraphs say it plainly: solutions are templates we prepared, each fixing one problem such as water leaks or energy use; you don't need to learn Chirp first, because one install sets up the dashboards, rules, alerts and sample devices with live data; and when you're ready, you buy the real sensors and ask the AI assistant to swap the sample ones for yours. Most of those sensors are wireless, so there's no drilling or rewiring.
 
-<figure><img src="../.gitbook/assets/chirp-solutions-catalog.jpg" alt="The Applications and solutions page with the Solutions tab selected, showing the introduction text and one solution card with a name, description, four counters and a Preview button"><figcaption><p>The Solutions tab with one ready-made solution.</p></figcaption></figure>
+The practice sensors send sample readings, so the dashboard shows live numbers the moment you install. You need no hardware. They arrive through the Emulator connector, which is simply the link that carries their readings into Chirp. (Some screens call practice sensors emulated devices or the Emulator.)
+
+<figure><img src="../.gitbook/assets/chirp-solutions-catalog.jpg" alt="The Applications and solutions page with the Solutions tab selected, showing the introduction text and the Home Water Leak Watch solution card with its name, description, four counters and Preview button"><figcaption><p>The Solutions tab with one ready-made solution.</p></figcaption></figure>
 
 ## What is on a solution card?
 
 Each card shows:
 
 * **Photo.** A picture of the setup. A few cards have none.
-* **Name and description.** The name tells you the job or the place at home. The description sums it up in a line.
+* **Name and description.** The name tells you the job or the place at home. The description sums it up in a line. A web address in the description that starts with `http://` or `https://` is a working link: click it and the page opens in a new tab, handy when a solution points to the sensor it was built for.
 * **Four counters.** Virtual devices (your practice sensors), rules (automations), widgets (tiles on the dashboard), and alarms (alerts). A glance tells you if a solution is a small helper or covers the whole house.
 * **Preview.** The button at the bottom. It opens the solution and installs nothing.
 
 Chirp looks after the catalog, so what you see depends on what has been added so far.
 
-If nothing has been added yet, the tab reads **Your provider has not published any solutions yet**. That wording is the app's own. It just means the catalog is empty for now, so check back later. When the list cannot be fetched, you see **Couldn't load the solution catalog**. Give it a moment and reload.
+If nothing has been added yet, the tab reads **No solutions have been published yet**. The catalog is simply empty for now, so check back later. When the list cannot be fetched, you see **Couldn't load the solution catalog**. Give it a moment and reload.
 
-<figure><img src="../.gitbook/assets/chirp-solutions-catalog-empty.jpg" alt="The Solutions tab before anything is published, with the message that your provider has not published any solutions yet"><figcaption><p>The Solutions tab before any solution is added to the catalog.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/chirp-solutions-catalog-empty.jpg" alt="The Solutions tab before anything is published, with the message that no solutions have been published yet"><figcaption><p>The Solutions tab before any solution is added to the catalog.</p></figcaption></figure>
 
 ## How do I preview a solution?
 

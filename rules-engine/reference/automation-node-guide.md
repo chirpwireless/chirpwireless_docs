@@ -22,10 +22,10 @@ The entry point of your automation. Every automation has exactly one Start Event
 | **Start source** | What sets the automation off: **Sensor reading** for incoming events from one sensor, or **Trigger condition** for a saved [trigger](../going-deeper/triggers.md). A trigger may be immediate or delayed and may watch one or several devices. Choose one source. The automation must be running, and its schedule and execution-rate limits still apply. An active trigger can signal again on further readings. |
 | **Event filter — Device** | Shown for **Sensor reading**. Dropdown to select the device. Placeholder: *Select device*. |
 | **Event filter — Sensor** | Shown for **Sensor reading**. Dropdown to select the sensor on that device. Enabled after you choose a device. Placeholder: *Select sensor*. |
-| **Trigger condition** | Shown for **Trigger condition** instead of the Event filter. Dropdown listing your triggers. Placeholder: *Select trigger*. Only the first page loads, and it says so when there are more. |
-| **Enable Schedule** | Toggle (Off by default). When turned On, the automation only runs during the specified time window. |
-| **Time Range** | Appears when Schedule is On. Tap **Change schedule**, choose the days of the week, and enter the **From** and **To** times. Outside this window, the automation does not run. For a trigger source, monitoring and countdowns continue; only the attempted automation run is skipped. |
-| **Time Zone** | Appears when Schedule is On. Select the time zone used for the schedule. |
+| **Trigger condition** | Shown for **Trigger condition** instead of the Event filter. Dropdown listing your triggers. Placeholder: *Select trigger*. Lists all of your triggers, however many you have. |
+| **Active hours** | Toggle (Off by default), captioned "The rule acts only during these hours, including scheduled runs". When turned On, the automation only runs during the time window you set below. In earlier versions of Chirp this switch was called **Enable Schedule**. |
+| **Time Range** | Appears when Active hours is On. Tap **Change schedule**, choose the days of the week, and enter the **From** and **To** times. Outside this window, the automation stays idle. With a trigger as the source, the trigger keeps watching and counting down in the background; Chirp just skips the automation run it would have started. |
+| **Time Zone** | Appears when Active hours is On. Select the time zone used for the active hours. |
 | **Inputs** | Optional input parameters. Each has a name and a CEL expression. Click **+ Add input** to add entries. |
 | **Outputs** | Optional output parameters. Same structure as Inputs. Click **+ Add output**. |
 
@@ -248,6 +248,7 @@ The panel header reads "Data Enrichment" with the subtitle *"Attach relevant met
 | **Device** | Dropdown to select the device to fetch data from. Placeholder: *Select device*. |
 | **Sensor** | Dropdown to select the sensor on that device. Enabled after you choose a device. Placeholder: *Select sensor*. |
 | **Output variable** | The variable name where the fetched data will be stored. Placeholder: *User metadata*. |
+| **Historical data** | Block with a **Value** choice. **Latest value** (*"Use the most recent value available when the rule runs."*) fetches the newest reading. |
 | **Inputs** | Optional input parameters. Click **+ Add input**. |
 | **Outputs** | Optional output parameters. Click **+ Add output**. |
 

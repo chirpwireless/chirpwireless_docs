@@ -33,11 +33,11 @@ Not every automation needs a saved trigger. Its Start Event offers two choices:
 - **Sensor reading** starts from incoming readings from one selected sensor. Put any comparisons or decisions inside the automation.
 - **Trigger condition** starts from a saved trigger that checks the condition and timing first.
 
-Picking a device and sensor under **Sensor reading** does not create a trigger. Choose one start source. Whichever source you use, the automation must be running, and its schedule and execution-rate limits still apply.
+Choosing a device and sensor under **Sensor reading** leaves you without any saved trigger. Choose one start source. Whichever source you use, the automation must be running, and its active hours and execution-rate limits still apply.
 
 ## What you need first
 
-Use the organization containing your devices and an account with permission to create or edit Rules Engine items. Check that the device is sending the reading you want to watch.
+Use the organization containing your devices and an account with permission to create or edit Rules Engine items. If your access to this home is view-only, the **Create trigger** button (also the one on an empty Triggers list) is grayed out and its hint explains that you lack the permission; ask the home's owner. Check that the device is sending the reading you want to watch.
 
 Chirp uses a **normalized key** as the common name for a reading, such as humidity or window state. The device's incoming value must be connected to that key on its **Mapping** tab. See [Data Templates](../../devices/data-templates.md).
 
@@ -59,7 +59,7 @@ For this example, use a window sensor that reports the Boolean value `true` when
 8. Check **How this trigger will run**. Your window should appear as an **Evaluated device**, with its reading under **Uses**. Resolve any reported problem.
 9. Select **Create trigger**.
 
-You return to the **Triggers** list with the trigger saved. It can watch incoming data, but it has not created an automation or configured an alert. The next section connects it to a response.
+You return to the **Triggers** list with the trigger saved. The list's **Kind** column shows **Condition** for triggers like this one, which watch readings for a condition. It can watch incoming data, but it has not created an automation or configured an alert. The next section connects it to a response.
 
 <figure><img src="../../.gitbook/assets/trigger-time-window.jpg" alt="Chirp trigger form showing a humidity comparison and a ten-minute wait"><figcaption>The same form supports other readings. This example screen uses humidity; choose the key and value reported by your window sensor for the walkthrough above.</figcaption></figure>
 
@@ -100,7 +100,7 @@ Select **Edit** beside the trigger, make your changes, and select **Save changes
 
 Removing a watched device stops this trigger from watching it and requests clearing of its associated active trigger alert. Check any existing alert for that device.
 
-To delete the trigger, select its trash icon and confirm **Delete**. This stops monitoring and pending waits. Connected automations remain saved but receive no more signals from that trigger. The **Trash** tab restores deleted rules, not triggers. Trigger deletion cannot be undone there and does not undo commands already sent.
+To delete the trigger, select its trash icon and confirm **Delete**. This stops monitoring and pending waits. Chirp refuses to delete a trigger that a running automation still starts from, so the window alert you rely on can't go quiet by accident. Stop that automation, or switch its Start Event to another trigger, then delete. Connected automations remain saved but receive no more signals from that trigger. The **Trash** tab restores deleted rules, not triggers. Trigger deletion cannot be undone there and does not undo commands already sent.
 
 Automatic clearing of associated alerts uses connected automations that are still running. This applies when a condition returns to normal, a watched device is removed, or the trigger is deleted. If you stopped the automation first, check **Alarm → Inbox** for alerts that still need to be resolved.
 
@@ -112,8 +112,12 @@ Automatic clearing of associated alerts uses connected automations that are stil
 | The preview cannot use my selected devices | Check missing readings and shared providers. See [Use a Trigger with Multiple Devices](triggers/multiple-devices.md). |
 | There is a warning beside the trigger | Its telemetry mapping changed. Review the device's mapping, then edit the trigger and check its inputs and preview before saving. |
 | I cannot save | Complete the name, comparison values, duration, and devices. If the form says it cannot display this condition, it cannot safely save edits to that trigger. |
-| A saved trigger is missing | The Triggers list and Start Event selector currently show only the first page. They display a notice when more exist; the selector cannot choose a trigger beyond that page. |
-| I saved the trigger but got no alert | Connect a deployed, running automation with a **Set Alarm** step. Check received readings, duration, schedule, execution history, and alert delivery settings. |
+| A saved trigger is missing | The **Triggers** tab and the Start Event selector list every trigger you have. Check that you are in the right home, then search by name. |
+| **Failed to load the triggers. Reload the page to try again.** | The list could not be fetched. Reload the page. |
+| **Create trigger** stays grayed out | Give the trigger a real name: a name made only of spaces doesn't count. Also complete the comparison values, duration and devices. |
+| **A device or sensor in this trigger is not available. Check the devices of the trigger** | A watched device was deleted or lost the mapped reading. Open the trigger, remove or fix that device under **Devices**, and save again. |
+| Deleting the trigger is refused | A running automation still starts from it. Stop that automation or point its Start Event to a different trigger, then delete. |
+| I saved the trigger but got no alert | Connect a deployed, running automation with a **Set Alarm** step. Check received readings, duration, active hours, execution history, and alert delivery settings. |
 | The action happens more than once | Further readings can signal an active condition again. Notification intervals are separate from automation execution limits. |
 
 ## Include the device in the alert

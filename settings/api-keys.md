@@ -51,10 +51,12 @@ Available scopes may depend on your home's plan. Pulling **history** or **latest
 
 Grant only what the tool uses — a script that just reads your sensor list needs only **Devices: Read**, with no write access or anything to do with rules or users. Start minimal and add scopes only if the integration actually needs them.
 
+The public REST and gRPC API is read-only: through it, a key reads within its scopes and changes nothing, even if it carries Write scopes. That way a key that ends up in the wrong script or shared folder can never switch off your heating or delete a sensor. See [What the API can do](../api/public-rest-api.md#what-the-api-can-do).
+
 ---
 
 ## What does the keys table show?
-The API Keys page shows all the keys you've created. Each row tells you:
+The API Keys page lists the keys of your home. Each row tells you:
 
 | Column | What it shows |
 |--------|--------------|
@@ -71,7 +73,9 @@ Keys are sorted newest first. A rotation icon and a trash icon appear only on Ac
 ---
 
 ## How do I rotate an API key?
-Rotation swaps the key for a fresh one. The old key stops working the moment you confirm. Use this if a key has been accidentally shared, exposed, or you just want to refresh credentials periodically.
+Rotation swaps the key for a fresh one. The old key stops working the moment you confirm. Use this if a key has been accidentally shared or you just want to refresh credentials periodically.
+
+Only the person who created a key can rotate it. The table shows the keys of other household members too, but rotating one of theirs fails with **"Failed to rotate API key"**. If you need a fresh key for a shared integration, ask its creator to rotate it, or revoke it and create a new key of your own.
 
 1. Click the rotation icon on the key row.
 2. A dialog asks you to confirm:
@@ -94,10 +98,15 @@ Revoking cuts off access permanently. You'd do this when you no longer need the 
 
 The key shows as **Revoked** in the table. It stays visible for your records, but it will never work again.
 
+You can always revoke your own keys. Revoking another member's key requires the **Manage Users** permission.
+
+### What happens to keys when someone leaves?
+When a member is removed from your home, Chirp revokes their API keys right away. Any key whose creator is no longer a member is refused the moment it is used, so a former flatmate's script stops reading your home's data without you doing anything. If one of your integrations ran on their key, create a new key under your own name and update the integration. See [Managing Access](../account/managing-access.md#how-do-i-remove-a-member-from-my-home).
+
 ---
 
 ## What if I lose an API key?
-There's no way to recover a key once the dialog is closed. The only option is to rotate it — use the rotation icon on the key row, copy the new key, and update your scripts with the new value.
+There's no way to recover a key once the dialog is closed. If you created it, rotate it — use the rotation icon on the key row, copy the new key, and update your scripts with the new value. If someone else created it, revoke it (with **Manage Users** permission) and create a new key.
 
 ---
 

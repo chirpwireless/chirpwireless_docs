@@ -19,7 +19,7 @@ Before starting, have the new tracker's identifier and model ready, and make sur
 
 1. In **Devices**, open **Family Car** rather than adding a new device.
 2. Open **Connection** and click the X control labeled **Detach physical device** in the Tracker settings. This disconnects the old tracker immediately. It keeps Family Car and its measurements, but clears the old source mappings.
-3. Enter the replacement's **Unique ID** and select its **Device model**. Configure the physical tracker to send to **Url for GPS tracker**, using the manufacturer's setup instructions, then save the connection.
+3. Enter the replacement's **Unique ID**, then type part of its model name into **Device model** and pick it from the search results. Configure the physical tracker to send to **Url for GPS tracker**, using the manufacturer's setup instructions, then save the connection.
 4. Open **Mapping** and reconnect the incoming fields to the existing measurements. Tracker location fields arrive as `position.latitude` and `position.longitude`; map them to the car's existing latitude and longitude rows. Reconnect speed or other readings you use, checking their units.
 5. Click **Save** and wait for the tracker to send a fresh position. Check **Value** and **Last update**. [Connection Diagnostics](connection-diagnostics.md) helps if readings do not arrive.
 6. Open the dashboard **Map** widget for Family Car, select **History**, and choose dates spanning the replacement. The route uses the same retained coordinate measurements from both trackers. Open the device's **Logs** tab to inspect the individual readings and timestamps. See [Tracking What Matters](../dashboards/tracking-what-matters.md).
@@ -50,7 +50,6 @@ This is where you manage the sensor's identity:
 - **Photos** — Add or change photos of the sensor. This is handy when you have several similar-looking sensors and need to tell them apart during a battery change or troubleshooting.
 - **Device name** — Update the name anytime. If you originally called it "Sensor 3," now's a good time to rename it to something more useful like "Kitchen Temperature" or "Basement Humidity."
 - **Application** — Select the home setup this device belongs to, or **Default** to leave it outside a named application.
-
 
 **Photos:** click **Add photo**, or drop PNG or JPG files onto the upload area. Chirp keeps up to three per device and suggests staying near 5 MB each. The first one becomes the cover. To drop a photo, use the remove control on it, then save. A device must have a name, and the **Application** choice puts it into a named home setup or, as **Default**, leaves it standalone. Save your changes to this tab before you leave the page.
 

@@ -37,7 +37,7 @@ For any mounted or dedicated screen, collapse the sidebar to give the dashboard 
 
 ## What's ahead
 
-- [Home Overview](../overview.md) — Your default landing page: sensor status and notifications.
+- [Home Overview](../overview.md) — Your home's front page: sensor status and notifications.
 - [Building a Dashboard](building-a-dashboard.md) — Create a personalized dashboard with a name, icon, and folder.
 - [Adding Widgets](adding-widgets/README.md) — Pick widget types, connect them to your sensors, and customize how readings are displayed.
 - [Organizing Your Views](organizing-your-views.md) — Group dashboards into folders and arrange them to match how you use your home.

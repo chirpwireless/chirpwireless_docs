@@ -64,15 +64,15 @@ If you use `vars.timestamp` in a message, it gives the original activation time.
 
 ## Allow the response only at certain hours
 
-A trigger's wait and an automation's schedule do different jobs. The wait checks how long the condition qualifies; the schedule limits when the automation may respond.
+A trigger's wait and an automation's active hours do different jobs. The wait checks how long the condition qualifies; the active hours limit when the automation may respond.
 
-1. Open the automation's Start Event properties and turn on **Enable Schedule**.
+1. Open the automation's Start Event properties and turn on **Active hours** (the switch is captioned "The rule acts only during these hours, including scheduled runs").
 2. Select **Change schedule**, choose the days and **From**/**To** hours, and set the **Time Zone**.
 3. Save the automation and build and deploy the updated version. See the [Automation Node Guide](../../reference/automation-node-guide.md) for the fields.
 
-The trigger keeps watching and waiting outside those hours. The automation checks the schedule when it processes a trigger signal; an attempt outside its hours is skipped and recorded in history. A response is not guaranteed to finish at the exact moment the wait ends.
+The trigger keeps watching and waiting outside those hours. The automation checks its active hours when it processes a trigger signal; an attempt outside its hours is skipped and recorded in history. A response is not guaranteed to finish at the exact moment the wait ends.
 
-Suppose the schedule is 23:00–06:00. A window-open period beginning at 22:55 can qualify at 23:05 and lead to a response inside those hours. A signal processed at 06:05 is outside the window. The clock reaching 23:00 does not itself start an automation: a later trigger signal is needed. Another matching report from an already active trigger may provide it.
+Suppose the active hours are 23:00–06:00. A window-open period beginning at 22:55 can qualify at 23:05 and lead to a response inside those hours. A signal processed at 06:05 is outside the window. The clock reaching 23:00 does not itself start an automation: a later trigger signal is needed. Another matching report from an already active trigger may provide it.
 
 ## Choosing a useful setup
 

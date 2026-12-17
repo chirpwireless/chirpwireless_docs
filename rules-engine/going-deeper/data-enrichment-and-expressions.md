@@ -27,6 +27,7 @@ An **Enrichment** node fetches the most recent reading from a different sensor �
 | **Device** | A searchable autocomplete dropdown — start typing and select the device that has the sensor you want to fetch from. |
 | **Sensor** | A filtered dropdown that appears after you choose a device — select the specific sensor on that device. |
 | **Variable name** | The name you will use to reference this data in later nodes — for example, `outdoor_temp` |
+| **Historical data** | A block with a **Value** choice. Keep **Latest value**, which uses the most recent reading available when the automation runs — the outdoor temperature as it stands right now. |
 
 5. Click **Save** in the properties panel.
 

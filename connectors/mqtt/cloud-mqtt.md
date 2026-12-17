@@ -12,7 +12,6 @@ For Zigbee sensors, you still need Zigbee2MQTT and a compatible coordinator in y
 - Your devices live on a home network behind NAT, and you'd rather not poke a hole through your router or rent a VPS.
 - You want the simplest possible setup that works.
 
-
 ## How do I create a Cloud MQTT connector?
 1. Open **Connectors** in Chirp's sidebar.
 2. Tap **Add connector**.
@@ -78,6 +77,21 @@ If the password is compromised or you've lost it:
 The username and Topic prefix don't change on rotation — only the password.
 
 ## Are there limits on Cloud MQTT?
-Cloud MQTT connectors are unlimited per home. If you want separate connectors for different device groups (one for the indoor Zigbee mesh, one for the garden sensors, one for the workshop), create as many as you need — each gets its own credentials and topic prefix.
+Cloud MQTT connectors are unlimited per home. If you want separate connectors for different device groups (one for the indoor Zigbee mesh, one for the garden sensors, one for the workshop), create as many as you need — each gets its own credentials and topic prefix. A device can only publish (send messages) into the topic prefix of the connector whose username and password it signed in with. So a gadget set up for the workshop connector can't pose as one of your garden sensors, and readings on a connector really come from that connector's devices.
+
+Individual messages and device settings do have size limits. They keep one runaway gadget or a malformed message from slowing down the rest of your home's data, and a normal sensor or hub stays far below them.
+
+| Limit | Value | What you see if you cross it |
+| --- | --- | --- |
+| Readings packed into a single message, counting every list item | 500 | Chirp ignores the whole message and logs **Message rejected: more than 500 values** in that device's Event feed (the list of recent messages on the device's **Connection** tab). |
+| Objects inside objects | 32 levels | Chirp ignores the whole message and logs **Message rejected: nesting deeper than 32 levels**. |
+| Length of one key / one value | 256 bytes / 4,096 bytes | Only the offending keys are dropped, the rest of the message is stored. The Event feed counts them: *N keys dropped: key longer than 256 bytes, invalid characters, value longer than 4096 bytes or a repeated key*. |
+| Identifier typed in **Device ID** | 128 bytes | **Save** is refused with **Device ID is longer than 128 bytes**. |
+| Topic and routing setup for a single device | 4 KB | **Save** is refused with **Device settings exceed 4 KB**. |
+| Topic and routing setup for every device on a connector together | 1 MB | **Save** is refused with **Devices on this connection exceed 1 MB of settings in total**. Split the devices across a second connector. |
+| Two devices on the same connector saved at once | — | **Another device on this connection is being saved, try again**. Wait a moment and click **Save** again. |
+| Telemetry topics per device | 32 | Saving fails with a validation message naming the limit. |
+
+When a burst of bad messages arrives, the diagnostics show a sample of them rather than every single one. [MQTT Troubleshooting](troubleshooting.md#why-was-my-mqtt-message-rejected) explains how to read and fix each rejection.
 
 Setting up the individual devices is the next stage, and [MQTT Devices](../../devices/mqtt-devices.md) guides you through it: choosing the identifier, filling in the connection fields, mapping readings to measurements, and checking that the history is retained.

@@ -61,9 +61,9 @@ At this stage, you are still working entirely visually. As you build more advanc
 
 ### Optional: Restrict When It Runs
 
-If you only want this automation to run during certain hours—for example, overnight—turn on **Enable Schedule** in the Start Event and choose the days, time range, and time zone. Schedule limits the start source you selected; it is not a third source.
+If you only want this automation to run during certain hours—for example, overnight—turn on **Active hours** in the Start Event and choose the days, time range, and time zone. Active hours limit the start source you selected; they are not a separate way to start the automation.
 
-For now, leave the schedule off so the running automation can process readings at any hour. Execution-rate limits still apply. A trigger-started automation can also receive repeated signals while its condition remains active; see [Trigger Timing](../going-deeper/triggers/trigger-timing.md).
+For now, leave **Active hours** off so the running automation can process readings at any hour. Execution-rate limits still apply. A trigger-started automation can also receive repeated signals while its condition remains active; see [Trigger Timing](../going-deeper/triggers/trigger-timing.md).
 
 ## Save Your Work
 

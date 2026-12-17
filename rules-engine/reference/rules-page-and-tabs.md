@@ -33,13 +33,15 @@ While an automation is locked, Edit, Clone, and Delete are disabled for everyone
 
 ### Adding a new automation
 
-Click the **Add Rule** button to create a new automation. This opens a blank canvas in the visual editor with a Start Event already placed.
+Click the **Add Rule** button to create a new automation. This opens a blank canvas in the visual editor with a Start Event already placed. When you have no automations yet, the empty list offers a **Create Rule** button that does the same.
+
+Both buttons are grayed out when you can't add an automation, and hovering explains why: your access to this home is view-only, or your plan's rule limit is already used up. A view-only family member can still open and read every automation.
 
 ---
 
 ## Triggers tab
 
-This tab contains saved conditions such as “freezer door open for 10 minutes” or “any leak sensor is wet.” Select **Add trigger** to choose the reading, comparison, timing, and devices.
+This tab contains saved conditions such as “freezer door open for 10 minutes” or “any leak sensor is wet.” Select **Add trigger** to choose the reading, comparison, timing, and devices. The list shows every trigger in your home, and its **Kind** column tells you what sort of trigger each one is: **Condition** for a trigger that watches readings. For view-only members, **Add trigger** and the **Create trigger** button on an empty list are grayed out with a hint about permissions.
 
 Creating a trigger does not create an automation or add anything to the canvas. After saving it, return to the **Rules** tab, add or edit an automation, and select the trigger in that automation's **Start Event**. It is a Start Event source, not a node in the palette. See [From a trigger to a running automation](../going-deeper/triggers.md#from-a-trigger-to-a-running-automation) for every step.
 

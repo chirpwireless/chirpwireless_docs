@@ -7,7 +7,6 @@ The Digital Building Twin editor is a full-screen workspace where everything hap
 
 When you add a **Digital building twin** widget, the editor opens with a small starter model already there — a building with one floor. You grow it from there.
 
-
 <figure><img src="../../../.gitbook/assets/chirp-dbt-editor.jpg" alt="The Digital Building Twin editor in 3D with the Scene panel on the left, the floor selector with the 3D and 2D switch, the Pan, Rotate and Zoom hints, the bottom toolbar with Select, Build, Furnish and Sensors, and the Preview, Cancel and Save buttons"><figcaption><p>A new Digital Building Twin editor with its starter building.</p></figcaption></figure>
 
 ## What does the bottom toolbar do?
@@ -58,3 +57,4 @@ A little floating stack of floor buttons sits off to one side. It lists each flo
 * [Drawing your home](drawing-your-building.md) — Walls, doors, and windows
 * [Floors and levels](floors-and-levels.md) — Multiple floors and the 2D/3D switch
 * [Placing objects](placing-objects.md) — The object library
+* [Connecting sensors and colors](binding-sensors-and-colors.md) — Colors, opening doors and moving objects

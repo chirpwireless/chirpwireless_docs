@@ -24,7 +24,7 @@ Picture a family recipe and the dinner you cook from it. The solution is the rec
 
 Both live on one page. Choose **Applications** in the left sidebar. The page is called **Applications and solutions**, and two tabs sit under the title.
 
-<figure><img src="../.gitbook/assets/chirp-solutions-catalog.jpg" alt="The Applications and solutions page in Chirp opened on the Solutions tab with one solution card and its Preview button"><figcaption><p>The Solutions tab, with the Applications item selected in the left sidebar.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/chirp-solutions-catalog.jpg" alt="The Applications and solutions page in Chirp opened on the Solutions tab with the introduction text and a solution card with its Preview button"><figcaption><p>The Solutions tab, with the Applications item selected in the left sidebar.</p></figcaption></figure>
 
 | Tab | What it is for |
 |---|---|
@@ -57,7 +57,7 @@ A **use case** is the label for the problem a solution solves, such as leak prot
 ## What happens when a solution disappears or I delete an application?
 
 * **A solution that leaves the catalog changes nothing for you.** If we take one out, it vanishes from the list. Applications that were already installed from it carry on working.
+* **Your application keeps its own pictures.** When you install a solution, your application gets its own copy of every picture that comes with it, including the floor-plan backgrounds of its dashboards. If we later update a solution's pictures or remove the solution, the photos and plans in your installed application stay exactly as they were.
 * **Deleting your application leaves the catalog alone.** It removes only your copy, and everything inside it. See [What happens when I delete an application?](deleting-an-application.md)
 
 Can't find **Applications** in the sidebar? The feature may not be switched on for your account yet. See [Get Help](../help/get-help.md) to reach support.
-

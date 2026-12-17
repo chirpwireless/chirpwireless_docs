@@ -99,11 +99,19 @@ See [From a trigger to a running automation](../going-deeper/triggers.md#from-a-
 
 ### "My trigger is missing from the Start Event"
 
-The **Trigger condition** selector appears only when the Start source is set to **Trigger condition**. It lists saved triggers for the current organization and currently loads only the first page.
+The **Trigger condition** selector appears only when the Start source is set to **Trigger condition**. It lists every saved trigger in the current organization.
 
 - Confirm the trigger was created in the same organization as the automation.
 - Confirm **Trigger condition** is selected as the Start source.
-- If the trigger exists beyond the first page, it cannot yet be selected from this field.
+- If the list says **Failed to load the triggers. Reload the page to try again.**, reload the page and open the Start Event again.
+
+### "My automation won't save and tells me why"
+
+When Chirp turns down a save, the editor shows a message naming the reason. A common one: the automation points at an alarm definition that has since been deleted. Open the step the message names, pick an existing alarm definition or remove the step, and save again.
+
+### "Saving a trigger says a device or sensor is not available"
+
+The message **A device or sensor in this trigger is not available. Check the devices of the trigger** means one of the watched devices was deleted, or it no longer supplies the mapped reading. Open the trigger, fix or remove that device under **Devices**, and select **Save changes**.
 
 ---
 

@@ -14,7 +14,7 @@ So we did the work for you. Choose **Preview** on a solution, then **Use this so
 
 And if it is just what you were after, the solution lists the devices you need to buy. Order them, and once they arrive, swap the practice sensors for the real ones. You can make the swap yourself, or Chirp's [AI chat](../ai-assistant/README.md) can connect them for you. All you need is each device's ID, which is usually printed on its label or in its manual. After that, your setup runs on real readings. [How do I move from practice sensors to real ones?](from-practice-sensors-to-real-ones.md)
 
-<figure><img src="../.gitbook/assets/chirp-solutions-catalog.jpg" alt="The Solutions tab in Chirp with one ready-made solution card and its Preview button"><figcaption><p>Each card previews what you get when you install.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/chirp-solutions-catalog.jpg" alt="The Solutions tab in Chirp with the introduction text and a ready-made solution card with its Preview button"><figcaption><p>Each card previews what you get when you install.</p></figcaption></figure>
 
 ## How is a solution different from an application?
 
