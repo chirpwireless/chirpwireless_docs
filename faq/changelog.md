@@ -10,26 +10,27 @@ description: Chirp changelog — Flight Log entries for every release, with feat
 
 <figure><img src="../.gitbook/assets/Flight_Release_3.12.0.jpg" alt="Chirp 3.12.0 release banner"><figcaption></figcaption></figure>
 
-Release 3.12.0 shows you who changed what in your home, ships a whole bunch of security fixes, introduces Chirp Hub, makes it easier to add sensors, and brings your 3D home to life.
+Release 3.12.0 is all about a home you can trust, and we are proud of this one. Your home is the most personal place there is, so we strengthened security across all of Chirp. You now see who changed what, and you decide when your data is deleted. And then there is the fun part: **Chirp Hub** brings your devices together, adding a sensor is easier than ever, and your 3D home comes alive!
 
 ***
 
 #### What's in This Release
 
-* **Audit Trail** — See who changed what in your home, with the old and the new value. Entries are kept for a full year, and nobody can edit or delete them.
-* **A whole bunch of security fixes** — We shipped a whole bunch of security fixes with this release, across all of Chirp.
-* **Connect Claude, ChatGPT, Grok and Cursor** — Grok and Cursor can now sign in to Chirp, ChatGPT gets its own address, and every AI app asks for your permission before it connects.
-* **Chirp Hub** — A free app that runs your cameras, Zigbee devices and LoRaWAN gateway at home, on a Raspberry Pi or a regular PC.
-* **Pick your sensor from one catalog** — Search for your sensor's brand and model, and the right settings come with it.
-* **Your 3D home comes alive** — Doors open with your sensors, and a robot vacuum can drive across the floor plan.
-* **Solutions first** — Chirp now opens on ready-made solutions and checks your plan before you install one.
-* **Smaller improvements** — The AI assistant knows today's date, search is better, invitation links work, and more.
+* **Audit Trail** — Mystery solved. See who changed what in your home, with the old and the new value. Entries are kept for a full year, and nobody can edit or delete them.
+* **Stronger security for your home** — Your home deserves serious protection. This is our most extensive security work to date, from signing in and API keys to permissions and the servers behind it all.
+* **Delete your account or organization yourself** — Your data, your decision. Schedule the deletion in a few clicks and take seven days to change your mind. Built around the GDPR right to erasure, and rolling out now.
+* **Connect Claude, ChatGPT, Grok and Cursor** — Let your favorite AI talk to your home. Grok and Cursor can now sign in to Chirp, ChatGPT gets its own address, and nothing connects without your permission.
+* **Chirp Hub** — We are excited about this one! Turn a Raspberry Pi or a regular PC into the hub of your home, with cameras, Zigbee devices and a LoRaWAN gateway in one free app.
+* **Pick your sensor from one catalog** — New sensor? Find its brand and model, and the right settings come with it.
+* **Your 3D home comes alive** — Watch doors open on screen when they open at home, and see your robot vacuum drive across the floor plan!
+* **Solutions first** — Start with something that already works. Chirp now opens on ready-made solutions and checks your plan before you install one.
+* **Smaller improvements** — The little things that make every day smoother: the AI assistant knows today's date, search is smarter, invitation links work, and more.
 
 ***
 
 **Audit Trail**
 
-Who turned down the heating? Open **Records & Reports → Audit Trail** and you see who changed what, when, and whether it was a person or the AI assistant. It covers sensors, automations, alerts, members and more.
+Who turned down the heating? Now you can find out! Open **Records & Reports → Audit Trail** and you see who changed what, when, and whether it was a person or the AI assistant. It covers sensors, automations, alerts, members and more.
 
 <figure><img src="../.gitbook/assets/chirp-activity-log.jpg" alt="The Chirp Audit Trail page listing recorded actions with time, actor, event, object, result and channel"><figcaption><p>Every recorded change in your home, in one list.</p></figcaption></figure>
 
@@ -37,9 +38,9 @@ Who turned down the heating? Open **Records & Reports → Audit Trail** and you 
 
 ***
 
-**A whole bunch of security fixes**
+**Stronger security for your home**
 
-A large part of this release went into security: signing in, passwords, API keys, permissions, keeping every home's data separate, and the AI assistant. Here is what you will notice:
+A smart home should also be a safe one. We strengthened every layer of Chirp: signing in, passwords, API keys, permissions, keeping every home's data separate, and the AI assistant. Most of it works quietly in the background. Here is what you will notice:
 
 * Changing your password signs you out on every other phone and computer.
 * Removing someone from your home also cancels their API keys, including people you removed earlier.
@@ -51,9 +52,17 @@ A large part of this release went into security: signing in, passwords, API keys
 
 ***
 
+**Delete your account or organization yourself**
+
+Your data belongs to you, and leaving should be as easy as joining. Delete an organization in **Settings → Organization settings**, or your account in **Profile settings**. You see the exact date and have seven days to cancel. Then your devices, readings, automations, alerts, files and AI chats are erased for good. We keep only what we need for legal and security reasons, such as billing records, hardware orders and the Audit Trail, and backups expire on their own schedule. Camera data in Lens follows in the next release.
+
+<figure><img src="../.gitbook/assets/chirp-delete-organization.jpg" alt="The Delete organization window in Chirp showing the deletion date, what is erased, and the Schedule deletion and Cancel buttons"><figcaption><p>You see the exact date, and you can cancel until then.</p></figcaption></figure>
+
+***
+
 **Connect Claude, ChatGPT, Grok and Cursor**
 
-When you connect an AI app to your home, Chirp now shows you which app is asking and what it will be able to do. You choose **Allow** or **Cancel**. ChatGPT connects at its own address, `https://mcp-auth.chirpwireless.io/chatgpt/mcp`.
+Ask Claude if the garage door is still open. When you connect an AI app to your home, Chirp now shows you which app is asking and what it will be able to do, and you choose **Allow** or **Cancel**. ChatGPT connects at its own address, `https://mcp-auth.chirpwireless.io/chatgpt/mcp`.
 
 <figure><img src="../.gitbook/assets/chirp-mcp-consent-page.jpg" alt="The Chirp page Connect Claude to Chirp? listing what the app will be able to do, with the Cancel and Allow buttons"><figcaption><p>No AI app reaches your home until you click Allow.</p></figcaption></figure>
 
@@ -63,7 +72,7 @@ When you connect an AI app to your home, Chirp now shows you which app is asking
 
 **Chirp Hub**
 
-Some smart home devices can only be reached from inside your home. Chirp Hub runs there, on a Raspberry Pi or a regular PC, and sets up your cameras, Zigbee and Thread devices, and a do-it-yourself LoRaWAN gateway. A Raspberry Pi covers everything. On a PC, what you can use depends on the system.
+That spare Raspberry Pi in the drawer? It can now run your smart home! Chirp Hub reaches the devices that only talk inside your home, and sets up your cameras, Zigbee and Thread devices, and a do-it-yourself LoRaWAN gateway. A Raspberry Pi covers everything. On a PC, what you can use depends on the system.
 
 <figure><img src="../.gitbook/assets/chirp-hub-dashboard.jpg" alt="Chirp Hub dashboard showing the state of cameras, LoRaWAN, Zigbee and Thread"><figcaption><p>The Chirp Hub dashboard shows everything running at home.</p></figcaption></figure>
 
@@ -73,7 +82,7 @@ Some smart home devices can only be reached from inside your home. Chirp Hub run
 
 **Pick your sensor from one catalog**
 
-Adding a leak sensor, a thermostat or a car tracker? Start typing its brand and model, and Chirp adds the settings that turn its signal into readings. Sensors you already have stay as they are.
+Got a new leak sensor, thermostat or car tracker? Start typing its brand and model, and Chirp takes care of the settings that turn its signal into readings. Sensors you already have stay as they are.
 
 <figure><img src="../.gitbook/assets/chirp-sensor-catalog.jpg" alt="The Connection tab of a device in Chirp with a sensor brand and model picked from the shared catalog"><figcaption><p>Search for your brand and model.</p></figcaption></figure>
 
@@ -83,7 +92,7 @@ Adding a leak sensor, a thermostat or a car tracker? Start typing its brand and 
 
 **Your 3D home comes alive**
 
-Link a door to its sensor, and it opens on screen when the real one does. The new Robot Vacuum moves across the floor as its position changes.
+This is the one you will want to show your friends. Link a door to its sensor, and it opens on screen when the real one does. The new Robot Vacuum glides across the floor as its position changes.
 
 <figure><img src="../.gitbook/assets/chirp-dbt-opening-motion.jpg" alt="A furnished home in the Chirp Digital Building Twin with its doors open and a robot vacuum partway across the dining room, next to the sensor settings with the new Opening and Motion sections switched on"><figcaption><p>Doors open and the robot vacuum moves with your data.</p></figcaption></figure>
 
@@ -93,7 +102,7 @@ Link a door to its sensor, and it opens on screen when the real one does. The ne
 
 **Solutions first**
 
-Chirp now opens on **Applications → Solutions**, ready-made setups for leaks, energy and water. Before you install one, you see whether it fits your plan and, if not, which plan does.
+Not sure what your home could do? Chirp now opens on **Applications → Solutions**, ready-made setups for leaks, energy and water. Before you install one, you see whether it fits your plan and, if not, which plan does.
 
 <figure><img src="../.gitbook/assets/chirp-solution-plan-check.jpg" alt="The Chirp install screen for Home Water Leak Watch with the plan check showing the dashboard it needs against what the Free plan has left, and the Pro plan that fits"><figcaption><p>Chirp checks your plan before installing.</p></figcaption></figure>
 
