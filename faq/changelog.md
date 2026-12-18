@@ -6,6 +6,118 @@ description: Chirp changelog — Flight Log entries for every release, with feat
 
 <details>
 
+<summary>Flight Log. Release 3.12.0</summary>
+
+<figure><img src="../.gitbook/assets/Flight_Release_3.12.0.jpg" alt="Chirp 3.12.0 release banner"><figcaption></figcaption></figure>
+
+Release 3.12.0 shows you who changed what in your home, ships a whole bunch of security fixes, introduces Chirp Hub, makes it easier to add sensors, and brings your 3D home to life.
+
+***
+
+#### What's in This Release
+
+* **Audit Trail** — See who changed what in your home, with the old and the new value. Entries are kept for a full year, and nobody can edit or delete them.
+* **A whole bunch of security fixes** — We shipped a whole bunch of security fixes with this release, across all of Chirp.
+* **Connect Claude, ChatGPT, Grok and Cursor** — Grok and Cursor can now sign in to Chirp, ChatGPT gets its own address, and every AI app asks for your permission before it connects.
+* **Chirp Hub** — A free app that runs your cameras, Zigbee devices and LoRaWAN gateway at home, on a Raspberry Pi or a regular PC.
+* **Pick your sensor from one catalog** — Search for your sensor's brand and model, and the right settings come with it.
+* **Your 3D home comes alive** — Doors open with your sensors, and a robot vacuum can drive across the floor plan.
+* **Solutions first** — Chirp now opens on ready-made solutions and checks your plan before you install one.
+* **Smaller improvements** — The AI assistant knows today's date, search is better, invitation links work, and more.
+
+***
+
+**Audit Trail**
+
+Who turned down the heating? Open **Records & Reports → Audit Trail** and you see who changed what, when, and whether it was a person or the AI assistant. It covers sensors, automations, alerts, members and more.
+
+<figure><img src="../.gitbook/assets/chirp-activity-log.jpg" alt="The Chirp Audit Trail page listing recorded actions with time, actor, event, object, result and channel"><figcaption><p>Every recorded change in your home, in one list.</p></figcaption></figure>
+
+[→ Audit Trail](../reports/audit-trail.md)
+
+***
+
+**A whole bunch of security fixes**
+
+A large part of this release went into security: signing in, passwords, API keys, permissions, keeping every home's data separate, and the AI assistant. Here is what you will notice:
+
+* Changing your password signs you out on every other phone and computer.
+* Removing someone from your home also cancels their API keys, including people you removed earlier.
+* The AI assistant asks for your click before it deletes anything or stops an automation.
+
+<figure><img src="../.gitbook/assets/chirp-ai-confirm-action.jpg" alt="The Chirp AI chat showing a Delete Device confirmation card with Cancel and Confirm Action buttons"><figcaption><p>The assistant waits for your click.</p></figcaption></figure>
+
+[→ Your Privacy](../ai-assistant/your-privacy.md)
+
+***
+
+**Connect Claude, ChatGPT, Grok and Cursor**
+
+When you connect an AI app to your home, Chirp now shows you which app is asking and what it will be able to do. You choose **Allow** or **Cancel**. ChatGPT connects at its own address, `https://mcp-auth.chirpwireless.io/chatgpt/mcp`.
+
+<figure><img src="../.gitbook/assets/chirp-mcp-consent-page.jpg" alt="The Chirp page Connect Claude to Chirp? listing what the app will be able to do, with the Cancel and Allow buttons"><figcaption><p>No AI app reaches your home until you click Allow.</p></figcaption></figure>
+
+[→ MCP Server](../api/mcp-server.md)
+
+***
+
+**Chirp Hub**
+
+Some smart home devices can only be reached from inside your home. Chirp Hub runs there, on a Raspberry Pi or a regular PC, and sets up your cameras, Zigbee and Thread devices, and a do-it-yourself LoRaWAN gateway. A Raspberry Pi covers everything. On a PC, what you can use depends on the system.
+
+<figure><img src="../.gitbook/assets/chirp-hub-dashboard.jpg" alt="Chirp Hub dashboard showing the state of cameras, LoRaWAN, Zigbee and Thread"><figcaption><p>The Chirp Hub dashboard shows everything running at home.</p></figcaption></figure>
+
+[→ Chirp Hub](../chirp-hub/README.md)
+
+***
+
+**Pick your sensor from one catalog**
+
+Adding a leak sensor, a thermostat or a car tracker? Start typing its brand and model, and Chirp adds the settings that turn its signal into readings. Sensors you already have stay as they are.
+
+<figure><img src="../.gitbook/assets/chirp-sensor-catalog.jpg" alt="The Connection tab of a device in Chirp with a sensor brand and model picked from the shared catalog"><figcaption><p>Search for your brand and model.</p></figcaption></figure>
+
+[→ LoRaWAN Devices](../devices/lorawan-devices.md)
+
+***
+
+**Your 3D home comes alive**
+
+Link a door to its sensor, and it opens on screen when the real one does. The new Robot Vacuum moves across the floor as its position changes.
+
+<figure><img src="../.gitbook/assets/chirp-dbt-opening-motion.jpg" alt="A furnished home in the Chirp Digital Building Twin with its doors open and a robot vacuum partway across the dining room, next to the sensor settings with the new Opening and Motion sections switched on"><figcaption><p>Doors open and the robot vacuum moves with your data.</p></figcaption></figure>
+
+[→ Connecting Sensors and Colors](../dashboards/adding-widgets/digital-building-twin/binding-sensors-and-colors.md)
+
+***
+
+**Solutions first**
+
+Chirp now opens on **Applications → Solutions**, ready-made setups for leaks, energy and water. Before you install one, you see whether it fits your plan and, if not, which plan does.
+
+<figure><img src="../.gitbook/assets/chirp-solution-plan-check.jpg" alt="The Chirp install screen for Home Water Leak Watch with the plan check showing the dashboard it needs against what the Free plan has left, and the Pro plan that fits"><figcaption><p>Chirp checks your plan before installing.</p></figcaption></figure>
+
+[→ Installing a Ready-Made Solution](../applications/installing-a-ready-made-solution.md)
+
+***
+
+**Smaller improvements**
+
+* The AI assistant knows today's date, can read your Digital Building Twin, and tells you when a plan limit stops it.
+* Alerts created through the AI assistant no longer send duplicates.
+* A 3D pin shows "—" when its sensor has been silent for a day, instead of an old value.
+* Deleting a tracker no longer times out, and deleting a LoRaWAN sensor no longer affects others of the same type.
+* A grayed-out **Add** button tells you when your plan's limit is the reason.
+* Search finds names even when the words are not next to each other.
+* Invitation links work when you sign in from them.
+* Long text in a Text widget scrolls, and links in it are clickable.
+
+<figure><img src="../.gitbook/assets/chirp-plan-limit-hint.jpg" alt="The Chirp Devices page with a hint next to the disabled Add device button saying the plan does not allow adding more"><figcaption><p>The Add button now tells you why it is grayed out.</p></figcaption></figure>
+
+</details>
+
+<details>
+
 <summary>Flight Log. Release 3.11.0</summary>
 
 <figure><img src="../.gitbook/assets/Flight_Release_3.11.0.jpg" alt="Chirp 3.11.0 release banner"><figcaption></figcaption></figure>
