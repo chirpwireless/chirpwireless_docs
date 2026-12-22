@@ -92,6 +92,8 @@ Individual messages and device settings do have size limits. They keep one runaw
 | Two devices on the same connector saved at once | — | **Another device on this connection is being saved, try again**. Wait a moment and click **Save** again. |
 | Telemetry topics per device | 32 | Saving fails with a validation message naming the limit. |
 
+There is also a speed limit. One connector can handle up to about 160 small messages per second, each carrying a few readings, and fewer if the messages are large. A typical home sends far less than that. If something does go over, for example a device stuck in a loop, Chirp drops the extra messages and sending them again does not help. Make the device publish less often, or move some devices to a second Cloud MQTT connector. If several connectors are overloaded at the same moment, each one may get less than this.
+
 When a burst of bad messages arrives, the diagnostics show a sample of them rather than every single one. [MQTT Troubleshooting](troubleshooting.md#why-was-my-mqtt-message-rejected) explains how to read and fix each rejection.
 
 Setting up the individual devices is the next stage, and [MQTT Devices](../../devices/mqtt-devices.md) guides you through it: choosing the identifier, filling in the connection fields, mapping readings to measurements, and checking that the history is retained.
