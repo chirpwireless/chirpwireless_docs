@@ -139,6 +139,8 @@ Chirp checks every incoming message against fixed size limits before storing it 
 | **Message rejected: nesting deeper than 32 levels** | The JSON had objects inside objects more than 32 levels deep. | Flatten the message in the hub's settings. |
 | *N keys dropped: key longer than 256 bytes, invalid characters, value longer than 4096 bytes or a repeated key* | The message was stored, but some keys were left out. | Shorten long names or values, and make sure a key appears only once per message. |
 
+**Gaps in your readings, but nothing in the Event feed?** The connector may be receiving messages faster than it can handle (about 160 small messages per second). Chirp drops the extra ones before they reach the device, so no row appears for them. Look for a device that publishes nonstop and slow it down, or split your devices across two connectors. More in [Are there limits on Cloud MQTT?](cloud-mqtt.md#are-there-limits-on-cloud-mqtt).
+
 Saving a device can also fail with a size message such as **Device ID is longer than 128 bytes** or **Device settings exceed 4 KB**; [MQTT Devices](../../devices/mqtt-devices.md#what-if-mqtt-device-setup-does-not-work) lists them with fixes.
 
 ## Why are some measurement values rejected?
