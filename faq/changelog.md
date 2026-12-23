@@ -18,7 +18,7 @@ Release 3.12.0 is all about a home you can trust, and we are proud of this one. 
 
 * **Audit Trail** — Mystery solved. See who changed what in your home, with the old and the new value. Entries are kept for a full year, and nobody can edit or delete them.
 * **Stronger security for your home** — Your home deserves serious protection. This is our most extensive security work to date, from signing in and API keys to permissions and the servers behind it all.
-* **Delete your account or organization yourself** — Your data, your decision. Schedule the deletion in a few clicks and take seven days to change your mind. Built around the GDPR right to erasure, and rolling out now.
+* **Delete your account or organization yourself** — Your data, your decision. Schedule the deletion in a few clicks and take seven days to change your mind. Built around the GDPR right to erasure.
 * **Connect Claude, ChatGPT, Grok and Cursor** — Let your favorite AI talk to your home. Grok and Cursor can now sign in to Chirp, ChatGPT gets its own address, and nothing connects without your permission.
 * **Chirp Hub** — We are excited about this one! Turn a Raspberry Pi or a regular PC into the hub of your home, with cameras, Zigbee devices and a LoRaWAN gateway in one free app.
 * **Pick your sensor from one catalog** — New sensor? Find its brand and model, and the right settings come with it.
@@ -57,6 +57,8 @@ A smart home should also be a safe one. We strengthened every layer of Chirp: si
 Your data belongs to you, and leaving should be as easy as joining. Delete an organization in **Settings → Organization settings**, or your account in **Profile settings**. You see the exact date and have seven days to cancel. Then your devices, readings, automations, alerts, files and AI chats are erased for good. We keep only what we need for legal and security reasons, such as billing records, hardware orders and the Audit Trail, and backups expire on their own schedule. Camera data in Lens follows in the next release.
 
 <figure><img src="../.gitbook/assets/chirp-delete-organization.jpg" alt="The Delete organization window in Chirp showing the deletion date, what is erased, and the Schedule deletion and Cancel buttons"><figcaption><p>You see the exact date, and you can cancel until then.</p></figcaption></figure>
+
+[→ Deleting Your Account](../settings/profile-settings.md)
 
 ***
 

@@ -62,7 +62,7 @@ Using your own key changes which provider answers; it does not remove Chirp's ow
 
 ## Delete a conversation or request account closure
 
-Use the chat-management instructions to delete an individual conversation. This is separate from closing an account. Account closure does not currently automate complete conversation deletion and removal of related copies across every system.
+Use the chat-management instructions to delete an individual conversation. This is separate from closing an account. When you [delete your account](../settings/profile-settings.md#deleting-your-account), Chirp erases your AI chats together with it after seven days. Copies held by a model provider or by another AI app you connected are not part of that, and neither is camera data in Lens yet.
 
 Email **support [at] chirpwireless.io** if you want personal information removed, an account closed or a result covering provider-held copies. Identify the account and requested outcome without resending private conversation contents. We may need to verify your identity or authority before acting.
 
