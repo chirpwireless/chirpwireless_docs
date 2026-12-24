@@ -38,4 +38,18 @@ A few rules apply:
 
 ## Deleting Your Account
 
-At the bottom of the page, click **Delete my account**. A confirmation dialog asks if you are sure. Clicking **Yes, delete profile** submits a deletion request to the support team — you will see "Your request has been submitted." The deletion is handled by the team and does not happen immediately.
+You can delete your account yourself, and you have seven days to change your mind.
+
+1. At the bottom of the page, click **Delete my account**. Chirp shows the exact date your account will be deleted and lists the organizations that belong only to you, because they are deleted with it.
+2. Type **DELETE** and click **Schedule deletion**.
+3. Sign in again to confirm that it is really you. Chirp then brings you back and schedules the deletion.
+
+If you own an organization that has other members, Chirp asks you to transfer the ownership or delete that organization first.
+
+**Changed your mind?** Sign in before the date and click **Restore account**. Until then this is the only screen you see, while your home, devices, alerts and SMS notifications keep working as usual.
+
+**On the date,** your account and the organizations that belong only to you are erased for good, including their devices, readings, automations, alerts, files and AI chats. You also lose access to homes you were invited to, and your API keys stop working. Subscriptions are canceled without a refund. The data is not exported, so save anything you want to keep first.
+
+Some records stay for legal and security reasons, such as billing records, hardware orders and the [Audit Trail](../reports/audit-trail.md), and backups expire on their own schedule. Camera data in Lens is not covered yet: to have it removed, email **support [at] chirpwireless.io**.
+
+To delete an organization and keep your account, open **Settings** > **Organization settings** and click **Delete organization**. Only the owner sees this button, and the same seven days apply.
