@@ -33,7 +33,7 @@ Some things should simply happen on time. Open **Rules engine → Triggers**, ad
 
 **Automations that look back**
 
-One reading tells you what is happening now. A period tells you what is really going on. In the **Enrichment** step, choose **Over time**, set the period, and pick what you need: the average, sum, minimum, maximum, change or range. How far back an automation can look depends on your plan.
+One reading tells you what is happening now. A period tells you what is really going on. In the **Data Enrichment** step, choose **Over time**, set the period, and pick what you need: the average, total, minimum, maximum, change or range. How far back an automation can look depends on your plan.
 
 ***
 
