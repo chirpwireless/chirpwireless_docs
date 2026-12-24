@@ -64,6 +64,7 @@ A new gateway asks Chirp for its settings when you switch it on for the first ti
 * When you delete your account or organization, your paid plan stops on the deletion date.
 * We strengthened sign-in and access checks across the platform.
 * Automations stay steady even when one of them asks for too much.
+* Readings sent over MQTT keep arriving during database maintenance.
 * If an automation cannot be saved, the editor tells you why.
 * After you create an account, the **Sign in** button takes you straight to the sign-in form.
 * Solution cards show their pictures again.
