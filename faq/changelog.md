@@ -29,11 +29,15 @@ Release 3.13.0 is all about your automations. They can now start **on a schedule
 
 Some things should simply happen on time. Open **Rules engine → Triggers**, add a trigger and choose **Schedule**. Then pick that schedule in the first step of your automation. The hall light at seven in the evening, a weekly check of the freezer, a nightly look at the garage door: you decide when.
 
+<figure><img src="../.gitbook/assets/chirp-schedule-trigger.png" alt="The Create schedule trigger window in Chirp: every day at 07:00, Europe/Berlin, with the next three runs"><figcaption><p>Pick the days and the time, and Chirp shows the next runs.</p></figcaption></figure>
+
 ***
 
 **Automations that look back**
 
 One reading tells you what is happening now. A period tells you what is really going on. In the **Data Enrichment** step, choose **Over time**, set the period, and pick what you need: the average, total, minimum, maximum, change or range. How far back an automation can look depends on your plan.
+
+<figure><img src="../.gitbook/assets/chirp-data-enrichment-over-time.png" alt="The Data Enrichment step in Chirp with Over time selected, the last 24 hours and the average"><figcaption><p>The average temperature over the last 24 hours.</p></figcaption></figure>
 
 ***
 
