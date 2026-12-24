@@ -6,6 +6,66 @@ description: Chirp changelog — Flight Log entries for every release, with feat
 
 <details>
 
+<summary>Flight Log. Release 3.13.0</summary>
+
+Release 3.13.0 is all about your automations. They can now start **on a schedule**, look back **over a period of time**, and they check **every single reading** from your sensors. We also made Chirp safer in the places that matter most: handing over your home, deleting it, and signing in.
+
+***
+
+#### What's in This Release
+
+* **Automations on a schedule** — Every morning at seven or every Sunday evening: your automation starts on time, even when no sensor has anything new to say.
+* **Automations that look back** — Average, total, lowest, highest: decide on a whole day instead of the last reading only.
+* **Every reading counts** — Two readings a few seconds apart? Both are checked now, so a short leak or an open door is never skipped.
+* **Safer handover of your home** — Chirp asks you to sign in again before you pass ownership to someone else.
+* **New gateways set themselves up again** — A new gateway gets its settings the first time you switch it on.
+* **Smaller improvements** — Stronger sign-in and access checks, clearer messages in the editor, pictures back on solution cards, and more.
+
+***
+
+**Automations on a schedule**
+
+Some things should simply happen on time. Open **Rules engine → Triggers**, add a trigger and choose **Schedule**. Then pick that schedule in the first step of your automation. The hall light at seven in the evening, a weekly check of the freezer, a nightly look at the garage door: you decide when.
+
+***
+
+**Automations that look back**
+
+One reading tells you what is happening now. A period tells you what is really going on. In the **Enrichment** step, choose **Over time**, set the period, and pick what you need: the average, sum, minimum, maximum, change or range. How far back an automation can look depends on your plan.
+
+***
+
+**Every reading counts**
+
+Until now, an automation ran at most once every 10 seconds, and a reading that came sooner was skipped. Now every new reading is checked. If a sensor reports water two seconds after a normal reading, your alert goes off. Alerts still respect the quiet period you set, so your phone will not buzz all night.
+
+***
+
+**Safer handover of your home**
+
+Passing your home to someone else is a big step, so Chirp now asks you to sign in again first. The AI assistant can no longer change the owner; you do that yourself in the app.
+
+***
+
+**New gateways set themselves up again**
+
+A new gateway asks Chirp for its settings when you switch it on for the first time. For a while that request failed, and the setup guide stayed empty. This is fixed. If your gateway got stuck, unplug it, plug it in again and follow the setup guide.
+
+***
+
+**Smaller improvements**
+
+* When you delete your account or organization, your paid plan stops on the deletion date.
+* We strengthened sign-in and access checks across the platform.
+* Automations stay steady even when one of them asks for too much.
+* If an automation cannot be saved, the editor tells you why.
+* After you create an account, the **Sign in** button takes you straight to the sign-in form.
+* Solution cards show their pictures again.
+
+</details>
+
+<details>
+
 <summary>Flight Log. Release 3.12.0</summary>
 
 <figure><img src="../.gitbook/assets/Flight_Release_3.12.0.jpg" alt="Chirp 3.12.0 release banner"><figcaption></figcaption></figure>
