@@ -8,6 +8,8 @@ description: Chirp changelog — Flight Log entries for every release, with feat
 
 <summary>Flight Log. Release 3.13.0</summary>
 
+<figure><img src="../.gitbook/assets/Flight_Release_3.13.0.jpg" alt="Chirp 3.13.0 release banner"><figcaption></figcaption></figure>
+
 Release 3.13.0 is all about your automations. They can now start **on a schedule**, look back **over a period of time**, and they check **every single reading** from your sensors. We also made Chirp safer in the places that matter most: handing over your home, deleting it, and signing in.
 
 ***
