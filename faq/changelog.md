@@ -16,14 +16,14 @@ Chirp is an online service for your home. It collects measurements from your dev
 
 #### What's in This Release
 
-* **Check something at a set time, for example every evening at 10** — Chirp can now check something at the time you choose. For example, it checks the garage door every evening at 10 and sends you an alert if the door is still open.
-* **Fewer false alerts: use the average of a day instead of one measurement** — Someone opens the freezer and the temperature jumps for a minute. You can now tell Chirp to look at the average of the last 24 hours, so a short jump does not cause an alert.
-* **Get the alert even if a sensor sends two measurements within seconds** — Until now, Chirp could skip a measurement that came less than 10 seconds after the previous one. Now it checks every measurement, so a sudden water leak is not missed.
-* **See at a glance which devices stopped sending measurements** — The list of your devices has two new buttons. "Silent" shows devices that stopped sending measurements, for example because the battery is empty. "No data" shows devices that have not sent any yet.
-* **Show only some of your devices, for example everything in the garden** — If you group your devices in Chirp, for example one group for the house and one for the garden, you can now choose a group and see only the devices in it. You can also find a device by its ID number.
-* **Easy-to-understand messages when you control a device from Chirp** — When you switch on a lamp from Chirp, you now see in plain words what happened to your command, instead of a technical code. Chirp also warns you if the device is offline.
+* **Check something at a set time** — Chirp can now check something at the time you choose. For example, it checks the garage door every evening at 10 and sends you an alert if the door is still open.
+* **Fewer false alerts** — Someone opens the freezer and the temperature jumps for a minute. You can now tell Chirp to look at the average of the last 24 hours, so a short jump does not cause an alert.
+* **Get the alert even for quick changes** — Until now, Chirp could skip a measurement that came less than 10 seconds after the previous one. Now it checks every measurement, so a sudden water leak is not missed.
+* **See at a glance which devices went silent** — The list of your devices has two new buttons. "Silent" shows devices that stopped sending measurements, for example because the battery is empty. "No data" shows devices that have not sent any yet.
+* **Show only some of your devices** — If you group your devices in Chirp, for example one group for the house and one for the garden, you can now choose a group and see only the devices in it. You can also find a device by its ID number.
+* **Easy-to-understand messages** — When you switch on a lamp from Chirp, you now see in plain words what happened to your command, instead of a technical code. Chirp also warns you if the device is offline.
 * **Fixed: new gateways can finish their setup** — A gateway is the box that receives the signals of your sensors. For a while, a new gateway did not get its settings from Chirp and could not finish its setup. This is fixed.
-* **Extra protection against someone taking over your home in Chirp** — All your devices, data and settings in Chirp belong to one owner. Before the ownership can go to another person, Chirp now asks the current owner to sign in again.
+* **Extra protection for your home** — All your devices, data and settings in Chirp belong to one owner. Before the ownership can go to another person, Chirp now asks the current owner to sign in again.
 * **Smaller improvements** — The AI assistant finds your sensors by name, measurements shown inside the 3D picture of a large house are easier to read, and when you invite someone you see what they will have access to.
 
 ***
@@ -88,8 +88,6 @@ Some devices can be controlled from Chirp. For example, you press a button on th
 
 If the device has not been in contact for a while, you see the message "Device is offline" before you press the button. You can still send the command, but the device may not get it until it is connected again.
 
-<figure><img src="../.gitbook/assets/chirp-command-status.jpg" alt="A device in Chirp after a command was sent: a Delivered message and a list of earlier commands"><figcaption><p>The result of the last command is at the top, earlier ones are in the list.</p></figcaption></figure>
-
 ***
 
 **Fixed: new gateways can finish their setup**
@@ -98,7 +96,7 @@ A gateway is the box at your home that receives the signals of your sensors and 
 
 This is fixed. If your gateway got stuck, unplug it, plug it in again and follow the setup guide.
 
-<figure><img src="../.gitbook/assets/chirp-gateways-page.jpg" alt="The Gateways page in Chirp"><figcaption><p>Your gateways are on the Gateways page.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/chirp-gateways-page.jpg" alt="The Add gateway window in Chirp with two choices: a Chirp gateway or a gateway from another company"><figcaption><p>Press Add gateway to start the setup.</p></figcaption></figure>
 
 ***
 
