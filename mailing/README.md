@@ -22,7 +22,11 @@ What the workflow (`.github/workflows/send-release-email.yml`) does:
 
 1. Checks the header, every image and every link. Anything broken means nothing is sent.
 2. Creates the campaign "Chirp <version>" in listmonk and sends a test copy to the test address.
-3. Waits 20 minutes, so somebody can look at the test copy. To stop the send during that time, cancel the workflow run or delete the draft in listmonk. Once emails are going out, pause the campaign in listmonk; canceling the run then only ends the watch.
+3. Waits until somebody has checked the test copy and says so with a commit status on the merge commit, then sends at once:
+   ```bash
+   gh api repos/<org>/<repo>/statuses/<merge commit> -f state=success -f context=release-email/<version> -f description="Test copy checked"
+   ```
+   `state=failure` stops it. Without a check nothing goes out after 20 minutes; run the workflow again for a new test copy. Once emails are going out, pause the campaign in listmonk; canceling the run then only ends the watch.
 4. Sends it (`now`), schedules it (a date), or leaves it as a draft in listmonk (`draft`).
 5. Watches a `now` send and pauses it when more than 4% of the emails come back (from 300 sent on). Amazon reviews the
    account at 5%, and the platform's alarm emails use the same account.
