@@ -23,8 +23,8 @@ Chirp is an online service for your home. It collects measurements from your dev
 * **Show only some of your devices** — If you group your devices in Chirp, for example one group for the house and one for the garden, you can now choose a group and see only the devices in it. You can also find a device by its ID number.
 * **Easy-to-understand messages** — When you switch on a lamp from Chirp, you now see in plain words what happened to your command, instead of a technical code. Chirp also warns you if the device is offline.
 * **Fixed: new gateways can finish their setup** — A gateway is the box that receives the signals of your sensors. For a while, a new gateway did not get its settings from Chirp and could not finish its setup. This is fixed.
-* **Extra protection for your home** — All your devices, data and settings in Chirp belong to one owner. Before the ownership can go to another person, Chirp now asks the current owner to sign in again.
-* **Smaller improvements** — The AI assistant finds your sensors by name, measurements shown inside the 3D picture of a large house are easier to read, and when you invite someone you see what they will have access to.
+* **Extra protection for your Chirp account** — All your devices, data and settings in Chirp belong to one owner. Before the ownership can go to another person, Chirp now asks the current owner to sign in again.
+* **Smaller improvements** — The AI assistant can now find your sensors by name, measurements shown inside the 3D picture of a large house are easier to read, and when you invite someone you see what they will have access to.
 
 ***
 
