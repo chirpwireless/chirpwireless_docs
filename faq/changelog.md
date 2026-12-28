@@ -46,7 +46,7 @@ In Chirp, an automation decides when you get an alert, for example when the free
 
 You can also use the lowest or highest value, or the sum, for example to add up the water used in a day. Your existing automations do not change by themselves. You can keep one as a fast alert for emergencies and add a second one for the daily average. How long the period can be depends on your paid plan.
 
-<figure><img src="../.gitbook/assets/chirp-automation-day-average.jpg" alt="A Chirp automation open in the editor, set to use the average of the last 24 hours of a sensor"><figcaption><p>This automation uses the average of the last 24 hours.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/chirp-automation-day-average.jpg" alt="A Chirp automation for a freezer, set to use the average temperature of the last 24 hours"><figcaption><p>This automation uses the average freezer temperature of the last 24 hours.</p></figcaption></figure>
 
 [→ Use the average of a day](../rules-engine/going-deeper/data-enrichment-and-expressions.md)
 
@@ -58,8 +58,6 @@ Imagine a water leak sensor under your washing machine. It reports "dry", and tw
 
 If the sensor reports the same leak several times in a row, you still get one alert, not one for every report.
 
-<figure><img src="../.gitbook/assets/chirp-alert-list.jpg" alt="The Alarm page in Chirp with a list of alerts and the time of each one"><figcaption><p>The Alarm page shows what happened and when.</p></figcaption></figure>
-
 [→ Rules Engine](../rules-engine/README.md)
 
 ***
@@ -70,7 +68,7 @@ The Devices page in Chirp lists all the sensors and other devices you connected.
 
 Press **Silent** to see only the devices that used to send measurements and then stopped. Perhaps the battery is empty. Press **No data** to see only the devices from which Chirp has no measurements yet. Perhaps the setup is not finished. The number on each button tells you how many devices are in that group.
 
-<figure><img src="../.gitbook/assets/chirp-devices-silent-no-data.jpg" alt="The Devices page in Chirp with the Silent and No data buttons next to the search field"><figcaption><p>The two new buttons are next to the search field.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/chirp-devices-silent-no-data.jpg" alt="The Devices page in Chirp with the No data button pressed: the list shows only the garden gate, which has not sent any data yet"><figcaption><p>No data is pressed, so the list shows only the device that has not sent anything yet.</p></figcaption></figure>
 
 [→ Devices](../devices/README.md)
 
@@ -82,7 +80,7 @@ In Chirp you can put everything that belongs together into one group, for exampl
 
 You can also show only the devices of one product model, for example when you want to change the batteries in all sensors of the same type, or only one connection type, for example all devices that use long-range radio (LoRaWAN). And if you know only the ID number of a device and not its name, type the number into the search field.
 
-<figure><img src="../.gitbook/assets/chirp-devices-add-filter.jpg" alt="The Devices page in Chirp with the Add filter menu open: Application, Model and Connection"><figcaption><p>Press Add filter and choose what to show.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/chirp-devices-add-filter.jpg" alt="The Devices page in Chirp showing only the three devices of the application Garden"><figcaption><p>Only the devices in the garden are shown.</p></figcaption></figure>
 
 [→ Devices](../devices/README.md)
 
@@ -108,8 +106,6 @@ A gateway is the box at your home that receives the signals of your sensors and 
 
 This is fixed. If your gateway got stuck, unplug it, plug it in again and follow the setup guide.
 
-<figure><img src="../.gitbook/assets/chirp-gateways-page.jpg" alt="The Add gateway window in Chirp with two choices: a Chirp gateway or a gateway from another company"><figcaption><p>Press Add gateway to start the setup.</p></figcaption></figure>
-
 [→ Setting Up Your Gateway](../gateways/lorawan-gateways/setting-up-a-lorawan-gateway.md)
 
 ***
@@ -120,7 +116,7 @@ Everything you have in Chirp, such as devices, measurements and alerts, is kept 
 
 The change can be made only in the settings: the AI assistant in Chirp cannot do it for you.
 
-<figure><img src="../.gitbook/assets/chirp-organization-owner.jpg" alt="The Organization settings page in Chirp with the name of the organization and its owner"><figcaption><p>The owner is changed in the organization settings.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/chirp-organization-owner.jpg" alt="The question Chirp asks before the owner changes: you will be asked to sign in again to confirm the transfer"><figcaption><p>Chirp tells you that you will have to sign in again.</p></figcaption></figure>
 
 [→ Organization settings](../account/organization-settings.md)
 
@@ -139,7 +135,7 @@ The change can be made only in the settings: the AI assistant in Chirp cannot do
 * New customers: after you create an account, the "Sign in" button works. Before, some people saw an error.
 * We improved the protection of sign-in and of your data. You do not need to do anything.
 
-<figure><img src="../.gitbook/assets/chirp-ai-sensor-by-name.jpg" alt="The AI assistant in Chirp answering a question about a sensor by its name, with the latest value and time"><figcaption><p>Ask about a sensor by its name and get the latest value.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/chirp-ai-sensor-by-name.jpg" alt="The AI assistant in Chirp answering the question: What is the latest Freezer temperature?"><figcaption><p>Ask about a sensor by its name.</p></figcaption></figure>
 
 </details>
 
