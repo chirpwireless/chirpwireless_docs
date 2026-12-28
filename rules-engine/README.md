@@ -24,7 +24,7 @@ A **trigger** watches for the condition, such as a window left open for ten minu
 
 ## How Automations Fit Together
 
-Automations sit between your sensors and what happens next. A Start Event can run on every reading from one sensor, or it can wait for a saved trigger condition that watches one or several devices. The automation must be running, and its schedule and execution-rate limits determine whether it processes each reading or trigger signal. An active trigger can signal again, so its response may repeat.
+Automations sit between your sensors and what happens next. A Start Event can run on every reading from one sensor, it can wait for a saved trigger condition that watches one or several devices, or it can start at a set time, such as every evening at 10. The automation must be running, and its active hours decide whether it may act. Every reading is checked, even when two arrive within a few seconds. An active trigger can signal again, so its response may repeat.
 
 ```
 Sensor reading or trigger signal arrives

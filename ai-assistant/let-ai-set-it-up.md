@@ -24,6 +24,8 @@ Describe which sensor should start the automation, what to check, and what shoul
 
 The resulting automation is visible in the [Rules Engine](../rules-engine/README.md), so you can open the diagram and understand what it does. For an automation that operates equipment, add an Execute Command step in the visual editor and choose its saved device command. For a condition that must remain true over time or watch multiple devices, follow [Ask about triggers](#ask-about-triggers) below.
 
+Some automations are edited only in the visual editor: those with **Active hours**, those that start from a trigger or a schedule, and those that calculate a value over a period. If you ask the assistant to change one of them, it leaves the automation as it is and sends you to the editor, so none of these settings get lost.
+
 ## Add a sensor
 
 Tell the assistant about a new device and it walks the setup with you, step by step, asking for whatever it needs along the way. For many devices that's all it takes to get readings flowing — and it'll check that data is actually arriving so you're not left wondering. It looks your model up in the same device catalog the **Add device** form uses, so the brand, model and decoder (the small program that turns your sensor's raw radio message into readings like temperature or "leak") it chooses in chat match what you would pick by hand, and it only offers models for connections your home already has.

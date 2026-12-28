@@ -12,14 +12,14 @@ Each properties panel has **Save** and **Cancel** buttons. Click **Save** to app
 ---
 
 ## What is the Start Event node?
-The entry point of your automation. Every automation has exactly one Start Event, placed automatically when you create it. It can start from one sensor's readings or from a trigger that watches a condition across one or more sensors.
+The entry point of your automation. Every automation has exactly one Start Event, placed automatically when you create it. It can start from one sensor's readings, from a trigger that watches a condition across one or more sensors, or at a set time.
 
 ### Properties panel
 
 | Field | Description |
 |---|---|
 | **Name** | A label for this node. Placeholder: *e.g., Fire Alarm*. |
-| **Start source** | What sets the automation off: **Sensor reading** for incoming events from one sensor, or **Trigger condition** for a saved [trigger](../going-deeper/triggers.md). A trigger may be immediate or delayed and may watch one or several devices. Choose one source. The automation must be running, and its schedule and execution-rate limits still apply. An active trigger can signal again on further readings. |
+| **Start source** | What sets the automation off: **Sensor reading** for incoming events from one sensor, **Trigger condition** for a saved [trigger](../going-deeper/triggers.md), or **Trigger schedule** for a [set time](../going-deeper/triggers.md#start-an-automation-at-a-set-time). A trigger may be immediate or delayed and may watch one or several devices. Choose one source. The automation must be running, and its active hours still apply. Every reading is checked, even when two arrive within a few seconds. An active trigger can signal again on further readings. |
 | **Event filter — Device** | Shown for **Sensor reading**. Dropdown to select the device. Placeholder: *Select device*. |
 | **Event filter — Sensor** | Shown for **Sensor reading**. Dropdown to select the sensor on that device. Enabled after you choose a device. Placeholder: *Select sensor*. |
 | **Trigger condition** | Shown for **Trigger condition** instead of the Event filter. Dropdown listing your triggers. Placeholder: *Select trigger*. Lists all of your triggers, however many you have. |
@@ -236,7 +236,7 @@ Your basement humidity sensor triggers the automation. A gateway routes any read
 ---
 
 ## What is the Enrichment node?
-Fetches the latest reading from a **different** sensor and stores it as a variable. This lets your automation compare data from multiple sensors — for example, checking indoor temperature against an outdoor sensor.
+Fetches the latest reading from a **different** sensor, or calculates a value over a period such as the average of the last 24 hours, and stores it as a variable. This lets your automation compare data from multiple sensors — for example, checking indoor temperature against an outdoor sensor.
 
 ### Properties panel
 
@@ -248,7 +248,7 @@ The panel header reads "Data Enrichment" with the subtitle *"Attach relevant met
 | **Device** | Dropdown to select the device to fetch data from. Placeholder: *Select device*. |
 | **Sensor** | Dropdown to select the sensor on that device. Enabled after you choose a device. Placeholder: *Select sensor*. |
 | **Output variable** | The variable name where the fetched data will be stored. Placeholder: *User metadata*. |
-| **Historical data** | Block with a **Value** choice. **Latest value** (*"Use the most recent value available when the rule runs."*) fetches the newest reading. |
+| **Historical data** | Block with a **Value** choice. **Latest value** (*"Use the most recent value available when the rule runs."*) fetches the newest reading. **Over time** calculates one value from a whole period: see [Use the average of a day or another period](../going-deeper/data-enrichment-and-expressions.md#use-the-average-of-a-day-or-another-period). |
 | **Inputs** | Optional input parameters. Click **+ Add input**. |
 | **Outputs** | Optional output parameters. Click **+ Add output**. |
 

@@ -36,6 +36,8 @@ For example, every evening at 10, Chirp checks the garage door. If it is still o
 
 <figure><img src="../.gitbook/assets/chirp-automation-set-time.jpg" alt="The Chirp window for choosing when an automation starts: every day at 22:00, with the next three start times"><figcaption><p>Choose the days and the time. Chirp shows when the automation will start next.</p></figcaption></figure>
 
+[→ Start an automation at a set time](../rules-engine/going-deeper/triggers.md)
+
 ***
 
 **Fewer false alerts: use the average of a day instead of one measurement**
@@ -45,6 +47,8 @@ In Chirp, an automation decides when you get an alert, for example when the free
 You can also use the lowest or highest value, or the sum, for example to add up the water used in a day. Your existing automations do not change by themselves. You can keep one as a fast alert for emergencies and add a second one for the daily average. How long the period can be depends on your paid plan.
 
 <figure><img src="../.gitbook/assets/chirp-automation-day-average.jpg" alt="A Chirp automation open in the editor, set to use the average of the last 24 hours of a sensor"><figcaption><p>This automation uses the average of the last 24 hours.</p></figcaption></figure>
+
+[→ Use the average of a day](../rules-engine/going-deeper/data-enrichment-and-expressions.md)
 
 ***
 
@@ -56,6 +60,8 @@ If the sensor reports the same leak several times in a row, you still get one al
 
 <figure><img src="../.gitbook/assets/chirp-alert-list.jpg" alt="The Alarm page in Chirp with a list of alerts and the time of each one"><figcaption><p>The Alarm page shows what happened and when.</p></figcaption></figure>
 
+[→ Rules Engine](../rules-engine/README.md)
+
 ***
 
 **See at a glance which devices stopped sending measurements**
@@ -66,6 +72,8 @@ Press **Silent** to see only the devices that used to send measurements and then
 
 <figure><img src="../.gitbook/assets/chirp-devices-silent-no-data.jpg" alt="The Devices page in Chirp with the Silent and No data buttons next to the search field"><figcaption><p>The two new buttons are next to the search field.</p></figcaption></figure>
 
+[→ Devices](../devices/README.md)
+
 ***
 
 **Show only some of your devices, for example everything in the garden**
@@ -75,6 +83,8 @@ In Chirp you can put everything that belongs together into one group, for exampl
 You can also show only the devices of one product model, for example when you want to change the batteries in all sensors of the same type, or only one connection type, for example all devices that use long-range radio (LoRaWAN). And if you know only the ID number of a device and not its name, type the number into the search field.
 
 <figure><img src="../.gitbook/assets/chirp-devices-add-filter.jpg" alt="The Devices page in Chirp with the Add filter menu open: Application, Model and Connection"><figcaption><p>Press Add filter and choose what to show.</p></figcaption></figure>
+
+[→ Devices](../devices/README.md)
 
 ***
 
@@ -88,6 +98,8 @@ Some devices can be controlled from Chirp. For example, you press a button on th
 
 If the device has not been in contact for a while, you see the message "Device is offline" before you press the button. You can still send the command, but the device may not get it until it is connected again.
 
+[How to send a command](../devices/commands/executing-commands.md)
+
 ***
 
 **Fixed: new gateways can finish their setup**
@@ -98,6 +110,8 @@ This is fixed. If your gateway got stuck, unplug it, plug it in again and follow
 
 <figure><img src="../.gitbook/assets/chirp-gateways-page.jpg" alt="The Add gateway window in Chirp with two choices: a Chirp gateway or a gateway from another company"><figcaption><p>Press Add gateway to start the setup.</p></figcaption></figure>
 
+[→ Setting Up Your Gateway](../gateways/lorawan-gateways/setting-up-a-lorawan-gateway.md)
+
 ***
 
 **Extra protection against someone taking over your home in Chirp**
@@ -107,6 +121,8 @@ Everything you have in Chirp, such as devices, measurements and alerts, is kept 
 The change can be made only in the settings: the AI assistant in Chirp cannot do it for you.
 
 <figure><img src="../.gitbook/assets/chirp-organization-owner.jpg" alt="The Organization settings page in Chirp with the name of the organization and its owner"><figcaption><p>The owner is changed in the organization settings.</p></figcaption></figure>
+
+[→ Organization settings](../account/organization-settings.md)
 
 ***
 

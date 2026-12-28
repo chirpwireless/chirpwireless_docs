@@ -4,9 +4,9 @@ description: Combine readings from several sensors, transform them with CEL, and
 
 # Data Enrichment and Expressions
 
-**Data enrichment** adds another sensor's latest reading to a running Chirp automation. Use it when one reading is not enough—for example, when an indoor-temperature automation also needs the outdoor temperature before deciding whether to send an alert.
+**Data enrichment** adds another sensor's latest reading, or a value calculated over a period such as the average of the last 24 hours, to a running Chirp automation. Use it when one reading is not enough—for example, when an indoor-temperature automation also needs the outdoor temperature before deciding whether to send an alert.
 
-Fetching, calculating, and choosing are different jobs. An **Enrichment** node fetches the latest stored reading. A **Script Task** evaluates an expression—a short formula—to calculate a value such as the indoor/outdoor difference. An **Exclusive Gateway** uses a condition to choose the next path.
+Fetching, calculating, and choosing are different jobs. An **Enrichment** node fetches the latest stored reading or calculates one value from all readings of a period. A **Script Task** evaluates an expression—a short formula—to calculate a value such as the indoor/outdoor difference. An **Exclusive Gateway** uses a condition to choose the next path.
 
 Have the other sensor registered and reporting, then add enrichment to an existing [automation](../your-first-automation/create-an-automation.md). Check the reading's timestamp when freshness matters: the latest stored value may be old if a sensor has stopped reporting.
 
@@ -27,9 +27,29 @@ An **Enrichment** node fetches the most recent reading from a different sensor �
 | **Device** | A searchable autocomplete dropdown — start typing and select the device that has the sensor you want to fetch from. |
 | **Sensor** | A filtered dropdown that appears after you choose a device — select the specific sensor on that device. |
 | **Variable name** | The name you will use to reference this data in later nodes — for example, `outdoor_temp` |
-| **Historical data** | A block with a **Value** choice. Keep **Latest value**, which uses the most recent reading available when the automation runs — the outdoor temperature as it stands right now. |
+| **Historical data** | A block with a **Value** choice. **Latest value** uses the most recent reading available when the automation runs — the outdoor temperature as it stands right now. **Over time** calculates a value from a whole period; see [Use the average of a day](#use-the-average-of-a-day-or-another-period). |
 
 5. Click **Save** in the properties panel.
+
+### Use the average of a day or another period
+
+A single reading can mislead: someone opens the freezer for a minute and the temperature jumps. With **Over time**, the automation uses all readings of a period instead.
+
+1. Under **Value**, select **Over time**. It is available for sensors that report numbers.
+2. Choose the **Time range**: **Last 24 hours**, **Last 7 days**, **Last month**, **Rolling range** (the last days, weeks or months; you enter how many) or **Recurring range** (part of a calendar day, week, month or year, such as the whole of yesterday).
+3. Choose the **Calculation method**:
+
+| Method | Result |
+|---|---|
+| **Average** | The average of the readings |
+| **Total** | The sum of the readings. Not for meters that already count up |
+| **Minimum** / **Maximum** | The lowest or the highest reading |
+| **Change during period** | The last reading minus the first. Use it for meters that count up, such as water or energy |
+| **Range** | The highest reading minus the lowest |
+
+<figure><img src="../../.gitbook/assets/chirp-automation-day-average.jpg" alt="The Data Enrichment panel in Chirp with Over time selected, Last 24 hours and Average"><figcaption><p>This step gives the automation the average of the last 24 hours.</p></figcaption></figure>
+
+The result is in `vars.<variable_name>.value`. How far back you can go depends on how long your plan keeps readings: a period that needs a bigger plan stays in the list with the plan's name beside it. If the period contains no readings, the step fails, so add [error handling](#handling-errors-what-if-a-sensor-is-offline).
 
 ### Using the Enriched Data
 

@@ -44,7 +44,10 @@ Ownership transfer is a two-step process: you initiate it, and the new owner mus
 1. Open the **Organization settings** page.
 2. Click the **Organization owner** dropdown, which lists every current member of your home.
 3. Select the person you want to make the new owner. The helper text reads: *"Only one user can be Organization owner."*
-4. Click **Save changes**.
+4. Click **Save changes** and confirm with **Yes, transfer**.
+5. Sign in again. Chirp asks for this so that nobody can hand over your home from a computer you left unlocked.
+
+The AI assistant cannot transfer the ownership for you; it can be done only on this page.
 
 Chirp sends an ownership transfer invitation to the selected person. The invitation is valid for **24 hours**. A success screen confirms with two messages and a **Got it** button to dismiss:
 

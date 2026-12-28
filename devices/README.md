@@ -32,6 +32,16 @@ For a controllable device, such as a garden valve, the twin can also hold [comma
 
 You can create a digital device before the hardware arrives. [Pretend Sensors](pretend-sensors.md) explains how to generate readings to prepare your setup. Those generated readings also enter history, so keep them separate from real observations when reviewing what happened at home.
 
+## How do I find a device, or see which ones went silent?
+Open **Devices**. The page lists everything you connected.
+
+<figure><img src="../.gitbook/assets/chirp-devices-silent-no-data.jpg" alt="The Devices page in Chirp with the search field, the Silent and No data buttons and the Add filter button above the list"><figcaption><p>Search, the two buttons and the filters are above the list.</p></figcaption></figure>
+
+- **Search** finds a device by its name, EUI or device ID as you type.
+- **Silent** shows only the devices that used to send data and then stopped: nothing has arrived for three of the device's sending intervals. An empty battery is a common reason.
+- **No data** shows only the devices that have no readings yet. The number on each button is the number of such devices.
+- **Add filter** narrows the list by **Application** (the group a device belongs to), **Model** or **Connection**.
+
 ## How does history depend on my subscription?
 Keeping the same twin preserves the link to its stored readings; your subscription determines how far back you can access them. Hardware replacement does not restart the retention period. See [Keeping your data history](../account/subscription.md#keeping-your-data-history) for details and how to discuss a longer period.
 

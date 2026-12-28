@@ -56,7 +56,7 @@ Clearing requests resolution of associated trigger alerts through connected auto
 
 ## Does the automation run only once?
 
-Not necessarily. More readings can signal the same active condition again, and the connected automation can run again subject to execution-rate limits and its schedule. If the automation sends a command, that command can be repeated.
+Not necessarily. More readings can signal the same active condition again, and the connected automation can run again if its active hours allow it. If the automation sends a command, that command can be repeated, but the same **Execute Command** step sends at most one command every 10 seconds.
 
 How often an alarm sends notifications is a separate setting in its alarm definition. The trigger's wait is neither a notification interval nor a timer between automation runs.
 
