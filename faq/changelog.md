@@ -6,6 +6,145 @@ description: Chirp changelog — Flight Log entries for every release, with feat
 
 <details>
 
+<summary>Flight Log. Release 3.13.0</summary>
+
+<figure><img src="../.gitbook/assets/Flight_Release_3.13.0.jpg" alt="Chirp 3.13.0 release banner"><figcaption></figcaption></figure>
+
+Release 3.13.0 helps you notice problems at home sooner and get fewer false alerts. Your automations can now start at a set time, such as every evening at 10, and use the average of a whole day instead of a single measurement. The Devices page now shows you which devices stopped sending data. New gateways can finish their setup again, and your home in Chirp can no longer be handed over to someone else without signing in again.
+
+***
+
+#### What's in This Release
+
+* **Check something at a set time** — Chirp can now check something at the time you choose. For example, it checks the garage door every evening at 10 and sends you an alert if the door is still open.
+* **Fewer false alerts** — Someone opens the freezer and the temperature jumps for a minute. You can now tell Chirp to look at the average of the last 24 hours, so a short jump does not cause an alert.
+* **Get the alert even for quick changes** — Until now, Chirp could skip a measurement that came less than 10 seconds after the previous one. Now it checks every measurement, so a sudden water leak is not missed.
+* **See at a glance which devices went silent** — The list of your devices has two new buttons. "Silent" shows devices that stopped sending measurements, for example because the battery is empty. "No data" shows devices that have not sent any yet.
+* **Show only some of your devices** — If you group your devices in Chirp, for example one group for the house and one for the garden, you can now choose a group and see only the devices in it. You can also find a device by its ID number.
+* **Easy-to-understand messages** — When you switch on a lamp from Chirp, you now see in plain words what happened to your command, instead of a technical code. Chirp also warns you if the device is offline.
+* **Fixed: new gateways can finish their setup** — A gateway is the box that receives the signals of your sensors. For a while, a new gateway did not get its settings from Chirp and could not finish its setup. This is fixed.
+* **Extra protection for your Chirp account** — All your devices, data and settings in Chirp belong to one owner. Before the ownership can go to another person, Chirp now asks the current owner to sign in again.
+* **Smaller improvements** — The AI assistant can now find your sensors by name, measurements shown inside the 3D picture of a large house are easier to read, and when you invite someone you see what they will have access to.
+
+***
+
+**Check something at a set time, for example every evening at 10**
+
+In Chirp you can create automations. An automation is an instruction such as "if there is water under the washing machine, send me an alert". On the screen it is also called a rule. Until now, an automation started only when a sensor sent something new. Now you can also create automations that start at a set time: every day, on certain weekdays, or once a month.
+
+For example, every evening at 10, Chirp checks the garage door. If it is still open, you get an alert.
+
+<figure><img src="../.gitbook/assets/chirp-automation-set-time.jpg" alt="The Chirp window for choosing when an automation starts: every day at 22:00, with the next three start times"><figcaption><p>Choose the days and the time. Chirp shows when the automation will start next.</p></figcaption></figure>
+
+[→ Start an automation at a set time](../rules-engine/going-deeper/triggers.md)
+
+***
+
+**Fewer false alerts: use the average of a day instead of one measurement**
+
+In Chirp, an automation decides when you get an alert, for example when the freezer is warmer than -15 °C. If someone leaves the freezer open for a minute, you can get an alert although the food is fine. Until now, an automation could not calculate an average. Now you can create one that takes all measurements of a period, for example the last 24 hours, and uses their average.
+
+You can also use the lowest or highest value, or the sum, for example to add up the water used in a day. Your existing automations do not change by themselves. You can keep one as a fast alert for emergencies and add a second one for the daily average. How long the period can be depends on your paid plan.
+
+<figure><img src="../.gitbook/assets/chirp-automation-day-average.jpg" alt="A Chirp automation open in the editor, set to use the average of the last 24 hours of a sensor"><figcaption><p>This automation uses the average of the last 24 hours.</p></figcaption></figure>
+
+[→ Use the average of a day](../rules-engine/going-deeper/data-enrichment-and-expressions.md)
+
+***
+
+**Get the alert even if a sensor sends two measurements within seconds**
+
+Imagine a water leak sensor under your washing machine. It reports "dry", and two seconds later it reports "water". Until now, Chirp could skip the second report because it came less than 10 seconds after the first, and you got no alert. Now Chirp checks every report.
+
+If the sensor reports the same leak several times in a row, you still get one alert, not one for every report.
+
+<figure><img src="../.gitbook/assets/chirp-alert-list.jpg" alt="The Alarm page in Chirp with a list of alerts and the time of each one"><figcaption><p>The Alarm page shows what happened and when.</p></figcaption></figure>
+
+[→ Rules Engine](../rules-engine/README.md)
+
+***
+
+**See at a glance which devices stopped sending measurements**
+
+The Devices page in Chirp lists all the sensors and other devices you connected. Two new buttons above the list show you where to look first.
+
+Press **Silent** to see only the devices that used to send measurements and then stopped. Perhaps the battery is empty. Press **No data** to see only the devices from which Chirp has no measurements yet. Perhaps the setup is not finished. The number on each button tells you how many devices are in that group.
+
+<figure><img src="../.gitbook/assets/chirp-devices-silent-no-data.jpg" alt="The Devices page in Chirp with the Silent and No data buttons next to the search field"><figcaption><p>The two new buttons are next to the search field.</p></figcaption></figure>
+
+[→ Devices](../devices/README.md)
+
+***
+
+**Show only some of your devices, for example everything in the garden**
+
+In Chirp you can put everything that belongs together into one group, for example the sensors, charts and alerts of your garden. On the screen, such a group is called an **application**. Now you can choose an application and see only the devices that belong to it.
+
+You can also show only the devices of one product model, for example when you want to change the batteries in all sensors of the same type, or only one connection type, for example all devices that use long-range radio (LoRaWAN). And if you know only the ID number of a device and not its name, type the number into the search field.
+
+<figure><img src="../.gitbook/assets/chirp-devices-add-filter.jpg" alt="The Devices page in Chirp with the Add filter menu open: Application, Model and Connection"><figcaption><p>Press Add filter and choose what to show.</p></figcaption></figure>
+
+[→ Devices](../devices/README.md)
+
+***
+
+**Easy-to-understand messages when you control a device from Chirp**
+
+Some devices can be controlled from Chirp. For example, you press a button on the screen to switch on a lamp. Until now, Chirp sometimes answered with a technical code. Now it uses plain words:
+
+* **Pending** means the command is still being sent.
+* **Delivered** means it was sent out, but Chirp did not check whether the lamp is really on.
+* **Failed** means the command did not go through.
+
+If the device has not been in contact for a while, you see the message "Device is offline" before you press the button. You can still send the command, but the device may not get it until it is connected again.
+
+[How to send a command](../devices/commands/executing-commands.md)
+
+***
+
+**Fixed: new gateways can finish their setup**
+
+A gateway is the box at your home that receives the signals of your sensors and passes them on to Chirp. When you switch on a new gateway for the first time, it asks Chirp for its settings. For a while that did not work, and the setup guide in Chirp stayed empty.
+
+This is fixed. If your gateway got stuck, unplug it, plug it in again and follow the setup guide.
+
+<figure><img src="../.gitbook/assets/chirp-gateways-page.jpg" alt="The Add gateway window in Chirp with two choices: a Chirp gateway or a gateway from another company"><figcaption><p>Press Add gateway to start the setup.</p></figcaption></figure>
+
+[→ Setting Up Your Gateway](../gateways/lorawan-gateways/setting-up-a-lorawan-gateway.md)
+
+***
+
+**Extra protection against someone taking over your home in Chirp**
+
+Everything you have in Chirp, such as devices, measurements and alerts, is kept together in one place: your home in Chirp. On the screen it is called an organization. One person is its owner and can make another member of the household the new owner. Until now, that needed only a few clicks, so somebody could have done it at the owner's unlocked computer. Now Chirp asks the owner to sign in again first.
+
+The change can be made only in the settings: the AI assistant in Chirp cannot do it for you.
+
+<figure><img src="../.gitbook/assets/chirp-organization-owner.jpg" alt="The Organization settings page in Chirp with the name of the organization and its owner"><figcaption><p>The owner is changed in the organization settings.</p></figcaption></figure>
+
+[→ Organization settings](../account/organization-settings.md)
+
+***
+
+**Smaller improvements**
+
+* Ask the AI assistant in Chirp about a sensor by the name you see on the screen, for example "Freezer temperature". Before, it sometimes could not find it.
+* An automation, the instruction that decides when you get an alert, can be limited to certain hours, for example only at night. If you asked the AI assistant to change something in such an automation, it could remove these hours by mistake. Now the assistant leaves it unchanged and asks you to edit it yourself.
+* Chirp can show your home as a 3D model with the measurements inside it. In large houses the numbers were too small to read. Now they are bigger.
+* When you invite someone to your home in Chirp, the form now shows every part of Chirp that person will have access to. It also warns you that a person who is allowed to manage access can give themselves and others access to everything.
+* If you delete your whole home in Chirp (on the screen: your organization), your paid plan ends on the day the data is erased, and there are no further charges.
+* If an automation cannot be saved, Chirp now tells you why. Before, there was no message and your changes could get lost.
+* Measurements from devices connected over MQTT, a common technical way to connect devices, are no longer lost while we do technical work on our database.
+* Chirp offers ready-made solutions: prepared screens with sample devices that you can add with a few clicks. The photos of these solutions are visible again.
+* New customers: after you create an account, the "Sign in" button works. Before, some people saw an error.
+* We improved the protection of sign-in and of your data. You do not need to do anything.
+
+<figure><img src="../.gitbook/assets/chirp-ai-sensor-by-name.jpg" alt="The AI assistant in Chirp answering a question about a sensor by its name, with the latest value and time"><figcaption><p>Ask about a sensor by its name and get the latest value.</p></figcaption></figure>
+
+</details>
+
+<details>
+
 <summary>Flight Log. Release 3.12.0</summary>
 
 <figure><img src="../.gitbook/assets/Flight_Release_3.12.0.jpg" alt="Chirp 3.12.0 release banner"><figcaption></figcaption></figure>

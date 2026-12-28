@@ -22,7 +22,7 @@ Tap **Execute** next to a command.
 
 ## If the device is offline
 
-Chirp disables **Execute** here when the last message is more than 30 minutes old. That check is separate from the reporting schedule used by Connection diagnostics, so a sensor that normally reports hourly can be healthy there but unavailable for an interactive command.
+When a device has been silent for three times its usual sending interval, Chirp shows a **Device is offline** warning with the time it was last seen. A sensor that reports once an hour is not called offline between two reports. You can still tap **Execute**, but the device may not get the command until it is connected again.
 
 If Chirp has no last-seen time, the absence of a banner does not mean the device is reachable. Check its connection and recent readings. After sending, read **Recent executions** before repeating an action.
 

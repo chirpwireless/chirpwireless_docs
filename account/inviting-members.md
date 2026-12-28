@@ -25,6 +25,8 @@ Click your name or avatar in the bottom-left corner to open the user menu, then 
 
    The dialog starts with sensible defaults: Edit on most sections, with **Manage Users** and **Activity Log** set to No access. You can adjust any section before sending.
 
+   The list shows everything the person will have access to, including **Gateways**. Be careful with **Manage Users**: as the note in the form says, a person with Edit there can give anyone any permission, including themselves.
+
    Two sections have restricted options:
    - **Activity Log** (under **Records & Reports** > **Audit Trail**) — only View or No access. There is no Edit option because the Activity Log is read-only for everyone.
    - **API Keys** — only Edit or No access. There is no View option — API key management is all-or-nothing.

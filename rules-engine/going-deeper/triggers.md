@@ -1,5 +1,5 @@
 ---
-description: Understand how a trigger watches your home sensors, detects a condition, and starts an automation that can alert you or operate a device.
+description: Understand how a trigger starts an automation, either when your sensors meet a condition or at a set time, to alert you or operate a device.
 ---
 
 # Triggers
@@ -7,6 +7,8 @@ description: Understand how a trigger watches your home sensors, detects a condi
 A **trigger** watches information sent by your devices and detects a condition you choose. That condition could be a window left open, a water leak, or humidity staying too high for half an hour. You tell Chirp what to look for, which devices to watch, and whether to react straight away or wait to see if the condition lasts.
 
 The trigger can then start a **rule**, also called an automation, which contains the steps that respond. Suppose you want an alert when a window has been open for ten minutes. The trigger checks the window readings and the wait. The automation raises the alert so you can decide whether to close the window.
+
+A trigger can also be a **schedule**: it then starts the automation at a set time, for example every evening at 10. See [Start an automation at a set time](#start-an-automation-at-a-set-time).
 
 You create the trigger and automation separately and connect them. A trigger can be saved before you have an automation. On its own, it does not send an alert, turn off a light, or operate another device.
 
@@ -28,12 +30,13 @@ Use **Immediately** when a matching reading should lead to a response without an
 
 You can also select several devices in one trigger. Each window can have its own ten-minute wait while using the same automation to raise an alert.
 
-Not every automation needs a saved trigger. Its Start Event offers two choices:
+Not every automation needs a saved trigger. Its Start Event offers three choices:
 
 - **Sensor reading** starts from incoming readings from one selected sensor. Put any comparisons or decisions inside the automation.
 - **Trigger condition** starts from a saved trigger that checks the condition and timing first.
+- **Trigger schedule** starts at a set time, whether or not a sensor has sent anything.
 
-Choosing a device and sensor under **Sensor reading** leaves you without any saved trigger. Choose one start source. Whichever source you use, the automation must be running, and its active hours and execution-rate limits still apply.
+Choosing a device and sensor under **Sensor reading** leaves you without any saved trigger. Choose one start source. Whichever source you use, the automation must be running, and its active hours still apply. Chirp checks every reading that arrives, even when two arrive within a few seconds. Only device commands are limited: the same **Execute Command** step sends at most one command every 10 seconds.
 
 ## What you need first
 
@@ -49,7 +52,7 @@ You can create the trigger before its automation or alert exists. You will need 
 
 For this example, use a window sensor that reports the Boolean value `true` when open and `false` when closed. If your sensor uses another type or different values, use those instead.
 
-1. Open **Rules Engine → Triggers** and select **Add trigger**.
+1. Open **Rules Engine → Triggers**, select **Add trigger** and choose **Condition**.
 2. Enter a **Name**, such as `Window left open`.
 3. Under **What should start the rule?**, select **Add normalized key** and choose the key for your window reading.
 4. Set **Is** to **equals** and **Value** to `true` for this example.
@@ -93,6 +96,23 @@ Start with a spare window sensor and an automation that only raises a test alert
 5. Try a short opening followed by a closed report before the duration ends. That period should not qualify.
 
 Chirp can only judge the data it receives. No new report does not cancel the wait. Further matching readings can also run the automation again while the condition is active. Read [Trigger Timing](triggers/trigger-timing.md) before adding device commands.
+
+## Start an automation at a set time
+
+Use a schedule when something should happen by the clock: a look at the garage door every evening at 10, the hall light at 7, or a weekly freezer check.
+
+1. Open **Rules Engine → Triggers**, select **Add trigger** and choose **Schedule**.
+2. Enter a **Name**, such as `Garage door check every evening`.
+3. Under **Repeat**, choose **Every day**, **Every week**, **Every 2 weeks**, **Every month**, **Every year** or **Custom range** (every so many days, weeks or months). For weeks, pick the days. For months, enter the day: in a shorter month, the schedule runs on its last day.
+4. Enter the time under **At** and choose the **Time zone**. The schedule follows the clock of that region, including daylight saving time.
+5. Under **If a run is missed**, choose **Run late, within 1 hour** or **Skip**.
+6. Check the dates under **Next run**, then select **Create trigger**.
+
+<figure><img src="../../.gitbook/assets/chirp-automation-set-time.jpg" alt="The Create schedule trigger window in Chirp: every day at 22:00, Europe/Berlin, with the next three runs"><figcaption><p>Chirp shows when the schedule will run next.</p></figcaption></figure>
+
+Now connect it to an automation: in its **Start Event**, set **Start source** to **Trigger schedule** and select the schedule. Save, build and deploy the automation: it runs only when deployed.
+
+A schedule runs at most once a day and brings no reading with it, so `vars.value` is not available. To check a sensor, such as the garage door, add an [Enrichment](data-enrichment-and-expressions.md#enrichment-pulling-data-from-another-sensor) step that reads it. If the automation has **Active hours**, runs outside them are skipped.
 
 ## Change or remove a trigger
 
