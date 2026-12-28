@@ -10,7 +10,7 @@ description: Chirp changelog — Flight Log entries for every release, with feat
 
 <figure><img src="../.gitbook/assets/Flight_Release_3.13.0.jpg" alt="Chirp 3.13.0 release banner"><figcaption></figcaption></figure>
 
-Chirp is an online service for your home. It collects measurements from your devices, such as temperature sensors and water leak sensors, and sends you an alert when something is wrong. With version 3.13.0 you can have things checked at a time you choose, get fewer false alerts, and quickly see which devices stopped sending measurements.
+Release 3.13.0 helps you notice problems at home sooner and get fewer false alerts. Your automations can now start at a set time, such as every evening at 10, and use the average of a whole day instead of a single measurement. The Devices page now shows you which devices stopped sending data. New gateways can finish their setup again, and your home in Chirp can no longer be handed over to someone else without signing in again.
 
 ***
 
